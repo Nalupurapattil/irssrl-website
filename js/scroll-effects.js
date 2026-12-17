@@ -30,7 +30,7 @@ export function initScrollEffects() {
   const processLine = select(".process-line");
 
   const updateHeader = () => {
-    // White text needs the dark photo behind it, so switch as the photo leaves.
+    // The see-through header only suits the photo, so turn it solid white after it.
     const isPastHero = window.scrollY > hero.offsetHeight - HEADER_HEIGHT;
     header.classList.toggle("is-solid", isPastHero);
   };

@@ -6,7 +6,7 @@
 /* Three zones. The equal outer columns keep the links in the exact centre. */
 .site-header {
   /* Soft background behind a link when it is pointed at or open. */
-  --hover-color: rgb(255 255 255 / 0.16);
+  --hover-color: rgb(27 28 30 / 0.08);
 
   position: fixed;
   inset: 0 0 auto;
@@ -17,37 +17,46 @@
   gap: 24px;
   height: 64px;
   padding-inline: var(--page-padding);
-  color: #fff;
-  transition: background 0.3s, color 0.3s;
+  color: var(--color-ink);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* See-through white haze over the opening photo. It keeps the blue and black
+   logo and the dark links readable, then fades into the sky without an edge. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 136px;
+  background: linear-gradient(
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.86) 36%,
+    rgb(255 255 255 / 0.5) 58%,
+    rgb(255 255 255 / 0.16) 80%,
+    transparent
+  );
+  pointer-events: none;
+  transition: opacity 0.3s;
 }
 
 .site-header.is-solid {
-  --hover-color: rgb(27 28 30 / 0.07);
-
   background: #fff;
-  color: var(--color-ink);
   box-shadow: 0 1px var(--color-line);
+}
+
+.site-header.is-solid::before {
+  opacity: 0;
 }
 
 /* --- Logo: the company symbol with its name beside it --- */
 
-/* The white tile keeps the blue and black logo readable over the dark photo. */
 .brand {
   justify-self: start;
   display: flex;
   align-items: center;
   gap: 11px;
   height: 48px;
-  padding-inline: 11px 14px;
-  border-radius: 8px;
-  background: #fff;
-  transition: margin 0.3s;
-}
-
-/* On a white header the tile disappears, so line the symbol up with the page. */
-.site-header.is-solid .brand,
-.mobile-menu .brand {
-  margin-left: -11px;
 }
 
 .brand img {
@@ -55,11 +64,11 @@
 }
 
 .brand img:first-child {
-  height: 38px;
+  height: clamp(38px, 2.4vw, 48px); /* Grows a little on large monitors. */
 }
 
 .brand img:last-child {
-  height: 18px;
+  height: clamp(18px, 1.15vw, 23px);
 }
 
 /* --- Links --- */
