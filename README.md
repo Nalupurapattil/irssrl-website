@@ -1,4 +1,4 @@
-# I.R.S.S.R.L website
+# IRS Srl website
 
 One-page website for a road construction and paving company, in English and
 Italian. It uses plain HTML, CSS and JavaScript: nothing to install or build.
@@ -59,6 +59,7 @@ tests/                  Automated tests
 |---|---|
 | Any text | `index.html`: the element's text (English) and its `data-it` (Italian) |
 | Phone, email, office, VAT number | The "To be added" values at the end of `index.html` |
+| Logo | `img/logo-mark.png` (symbol), `img/logo-name.png` (name), `img/favicon.png` (browser tab) |
 | Brand colours | The top of `css/base.css` |
 | Asphalt density or truck size | `js/calculator/estimate.js`, and the two notes in `index.html` |
 | Layer names and thicknesses | The `data-name-…` and `data-thickness-…` values in `index.html` |
@@ -69,7 +70,6 @@ tests/                  Automated tests
 
 - Add the real contact details and VAT number.
 - Confirm that the company offers every service and technology described.
-- Replace the text logo (`.brand` in `index.html`) if there is an official one.
 - Remove the `noindex` line near the top of `index.html` so search engines can
   list the site.
 - Change the address in `og:image` if the site moves to its own domain.

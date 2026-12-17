@@ -5,6 +5,7 @@
  *   up to 1000px: small laptops and tablets (menu button replaces the links)
  *   up to 860px:  tablets and phones (single column)
  *   up to 760px:  phones (cropped photos, larger text in diagrams)
+ *   up to 360px:  smallest phones (tighter header)
  */
 
 @media (max-width: 1000px) {
@@ -198,6 +199,31 @@
 
   .calculator-results ul {
     gap: 12px;
+  }
+}
+
+/* Smallest phones: tighten the header so the logo and buttons all fit. */
+@media (max-width: 360px) {
+  .site-header,
+  .header-actions {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 8px;
+    padding-inline: 8px 10px;
+  }
+
+  .brand img:first-child {
+    height: 30px;
+  }
+
+  .brand img:last-child {
+    height: 15px;
+  }
+
+  .header-button {
+    padding-inline: 13px;
   }
 }
 

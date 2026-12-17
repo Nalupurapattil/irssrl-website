@@ -1,5 +1,5 @@
 /**
- * Site header: text logo, navigation with drop-down cards, language switch,
+ * Site header: logo, navigation with drop-down cards, language switch,
  * contact button and full-screen mobile menu.
  */
 
@@ -29,27 +29,37 @@
   box-shadow: 0 1px var(--color-line);
 }
 
-/* --- Logo: the company's initials, set as open, evenly spaced lettering --- */
+/* --- Logo: the company symbol with its name beside it --- */
 
+/* The white tile keeps the blue and black logo readable over the dark photo. */
 .brand {
   justify-self: start;
-  padding-top: 0.2em; /* Centres the capitals, which sit high in this font. */
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 48px;
+  padding-inline: 11px 14px;
+  border-radius: 8px;
+  background: #fff;
+  transition: margin 0.3s;
 }
 
-.brand i {
-  font-style: normal;
-  color: #ff4633; /* Brighter than the brand red, to show on the dark photo. */
+/* On a white header the tile disappears, so line the symbol up with the page. */
+.site-header.is-solid .brand,
+.mobile-menu .brand {
+  margin-left: -11px;
 }
 
-.site-header.is-solid .brand i,
-.mobile-menu .brand i {
-  color: var(--color-red);
+.brand img {
+  width: auto;
+}
+
+.brand img:first-child {
+  height: 38px;
+}
+
+.brand img:last-child {
+  height: 18px;
 }
 
 /* --- Links --- */

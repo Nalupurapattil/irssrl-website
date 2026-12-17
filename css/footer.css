@@ -12,7 +12,7 @@ footer {
 
 /* Company name drawn in perspective, like lettering painted on a road. */
 .footer-name {
-  font-size: 23vw;
+  font-size: 34vw;
   font-weight: 900;
   line-height: 0.74;
   letter-spacing: -0.055em;
@@ -23,10 +23,6 @@ footer {
   transform: perspective(90vw) rotateX(38deg);
   transform-origin: 50% 100%;
   color: #f3f3f0;
-}
-
-.footer-name i {
-  font-style: normal;
 }
 
 .footer-contact {
