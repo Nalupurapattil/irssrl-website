@@ -77,5 +77,5 @@ tests/                  Automated tests
 ## Photo credits
 
 All photos are from [Unsplash](https://unsplash.com) under its free licence,
-including the red roller (Wolfgang Weiser), yellow roller (Amir Maleky) and
+including the opening road (Jason Krieger), yellow roller (Amir Maleky) and
 bitumen truck (Tom Shamberger).

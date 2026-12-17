@@ -16,8 +16,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 0 62%;
-  transform-origin: 0 100%;
+  /* Keeps the road's centre line in the middle of the screen. */
+  object-position: 49% 70%;
+  transform-origin: 50% 100%;
   will-change: transform;
 }
 
@@ -27,18 +28,25 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(15 16 18 / 0.62), transparent 20%),
-    linear-gradient(0deg, rgb(18 19 21 / 0.94), rgb(18 19 21 / 0.55) 30%, transparent 56%);
+    linear-gradient(180deg, rgb(8 22 42 / 0.72), rgb(8 22 42 / 0.4) 40%, transparent 60%),
+    linear-gradient(0deg, rgb(18 19 21 / 0.8), transparent 34%);
 }
 
+/* Headline in the sky, details on the asphalt: the photo's horizon and centre
+   line stay clear between them. */
 .hero-text {
   position: absolute;
   z-index: 1;
-  inset: auto var(--page-padding) clamp(26px, 4.5vh, 52px);
+  inset: 0 var(--page-padding) clamp(26px, 4.5vh, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .hero h1 {
-  font-size: clamp(50px, 9.3vw, 172px);
+  padding-top: clamp(96px, 16vh, 190px);
+  font-size: clamp(50px, min(8.8vw, 17vh), 168px);
+  text-align: center;
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.86;
@@ -49,11 +57,10 @@
   justify-content: space-between;
   align-items: end;
   gap: 30px;
-  margin-top: clamp(14px, 2vw, 26px);
 }
 
 .hero-text p {
-  max-width: 36em;
+  max-width: min(27em, 40vw); /* Stops before the centre line. */
   font-size: clamp(17px, 1.35vw, 21px);
   line-height: 1.45;
 }

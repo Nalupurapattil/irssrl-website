@@ -148,18 +148,18 @@
 }
 
 @media (max-width: 760px) {
-  .hero img {
-    object-position: 30% 40%;
-  }
-
   .hero::after {
     background:
-      linear-gradient(180deg, rgb(15 16 18 / 0.6), transparent 18%),
-      linear-gradient(0deg, rgb(18 19 21 / 0.96) 26%, rgb(18 19 21 / 0.6) 46%, transparent 64%);
+      linear-gradient(180deg, rgb(8 22 42 / 0.7), rgb(8 22 42 / 0.36) 40%, transparent 56%),
+      linear-gradient(0deg, rgb(18 19 21 / 0.96) 24%, transparent 46%);
   }
 
   .hero h1 {
-    font-size: clamp(46px, 16vw, 110px);
+    font-size: clamp(44px, 14.5vw, 100px);
+  }
+
+  .hero-text p {
+    max-width: none;
   }
 
   .hero-text div {
