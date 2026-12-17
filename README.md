@@ -1,4 +1,4 @@
-# IRSSRL website
+# I.R.S.S.R.L website
 
 One-page website for a road construction and paving company, in English and
 Italian. It uses plain HTML, CSS and JavaScript: nothing to install or build.
@@ -34,7 +34,7 @@ css/                    Styles, one file per page section
 js/
   main.js               Starts every feature
   language.js           English / Italian switch
-  navigation.js         Small-screen menu
+  navigation.js         Drop-down cards and small-screen menu
   scroll-effects.js     Header, hero photo, painted road line
   surface-gallery.js    Expanding road-type photos
   calculator/
@@ -69,7 +69,7 @@ tests/                  Automated tests
 
 - Add the real contact details and VAT number.
 - Confirm that the company offers every service and technology described.
-- Replace the placeholder IRS/SRL mark if there is an official logo.
+- Replace the text logo (`.brand` in `index.html`) if there is an official one.
 - Remove the `noindex` line near the top of `index.html` so search engines can
   list the site.
 - Change the address in `og:image` if the site moves to its own domain.

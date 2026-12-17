@@ -76,6 +76,12 @@ a {
   color: inherit;
 }
 
+/* Stops headings landing under the fixed header after following a menu link. The
+   road animation is left out because it must start exactly at the top. */
+section[id]:not(.layers) {
+  scroll-margin-top: 40px;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -105,6 +111,7 @@ button {
 
 .button {
   display: inline-flex;
+  flex: none; /* Never narrower than its text when beside a paragraph. */
   align-items: center;
   min-height: 52px;
   padding: 4px 26px 0;

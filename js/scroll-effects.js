@@ -8,7 +8,7 @@ import { onPageFrame } from "./utils/frame-loop.js";
 import { clamp } from "./utils/math.js";
 
 /** Approximate header height in pixels. */
-const HEADER_HEIGHT = 72;
+const HEADER_HEIGHT = 64;
 
 /** How far the hero photo lags behind the scroll (0 = not at all). */
 const HERO_DRIFT = 0.18;

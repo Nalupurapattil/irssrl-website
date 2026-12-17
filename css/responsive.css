@@ -12,12 +12,22 @@
     display: none;
   }
 
+  .header-contact {
+    display: none;
+  }
+
   .menu-button {
-    display: block;
+    display: inline-flex;
   }
 
   .site-header {
-    gap: 14px;
+    grid-template-columns: auto 1fr;
+  }
+
+  /* Comfortable size for fingers. */
+  .header-button,
+  .language-switch button {
+    min-height: 44px;
   }
 
   .services dl div {

@@ -12,13 +12,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IRSSRL road construction</title>
+<title>I.R.S.S.R.L road construction</title>
 <meta name="claude:search" content="Website of a pavement and road construction company. Visitors read about its services, scroll through a 3D road that opens layer by layer, watch animated diagrams of paving technology, and estimate the asphalt a job needs. Large road photography, white and asphalt grounds, red accent, English and Italian.">
 <meta name="description" content="Road construction and asphalt paving, with smarter materials and machines in every layer.">
 <!-- Client preview: remove this line when the site goes live -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1c1e">
-<meta property="og:title" content="IRSSRL road construction">
+<meta property="og:title" content="I.R.S.S.R.L road construction">
 <meta property="og:image" content="https://nalupurapattil.github.io/irssrl-website/img/social-preview.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4231a'/%3E%3Cpath d='M14.5 3h3v7h-3zM14 13h4v8h-4zM13.5 24h5v8h-5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,29 +39,86 @@
 <a class="skip-link" href="#services" data-it="Vai al contenuto">Skip to content</a>
 
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="IRSSRL"><b>IRS</b><span>SRL</span></a>
+  <a class="brand" href="#top" aria-label="I.R.S.S.R.L">I<i>.</i>R<i>.</i>S<i>.</i>S<i>.</i>R<i>.</i>L</a>
   <nav aria-label="Menu">
-    <a href="#services" data-it="Cosa facciamo">What we do</a>
-    <a href="#layers" data-it="La strada di domani">The future road</a>
-    <a href="#surfaces" data-it="Dove">Where</a>
-    <a href="#calculator" data-it="Calcola">Estimate</a>
-    <a href="#contact" data-it="Contatti">Contact</a>
+    <ul>
+      <li class="nav-group">
+        <button class="nav-link" aria-expanded="false" aria-controls="nav-company">
+          <span data-it="Cosa facciamo">What we do</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-panel" id="nav-company">
+          <a href="#services">
+            <img src="img/layer-sub-base.webp" width="44" height="44" alt="">
+            <span>
+              <b data-it="I nostri servizi">Our services</b>
+              <small data-it="Dal terreno nudo alla segnaletica">From bare ground to painted line</small>
+            </span>
+          </a>
+          <a href="#process">
+            <img src="img/layer-wearing-course.webp" width="44" height="44" alt="">
+            <span>
+              <b data-it="Come procede un cantiere">How a job runs</b>
+              <small data-it="Cosa succede in cantiere, passo dopo passo">What happens on site, step by step</small>
+            </span>
+          </a>
+          <a href="#surfaces">
+            <img src="img/cycle-lane.webp" width="44" height="44" alt="">
+            <span>
+              <b data-it="Dove lavoriamo">Where we work</b>
+              <small data-it="Autostrade, strade, ciclabili e piste">Highways, streets, cycle lanes and runways</small>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="nav-group">
+        <button class="nav-link" aria-expanded="false" aria-controls="nav-technology">
+          <span data-it="La strada di domani">The future road</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-panel" id="nav-technology">
+          <a href="#layers">
+            <img src="img/layer-base-course.webp" width="44" height="44" alt="">
+            <span>
+              <b data-it="Strato per strato">Layer by layer</b>
+              <small data-it="Apri la strada e guarda dentro">Open the road and see inside it</small>
+            </span>
+          </a>
+          <a href="#technology">
+            <img src="img/layer-binder-course.webp" width="44" height="44" alt="">
+            <span>
+              <b data-it="La tecnologia al lavoro">Technology at work</b>
+              <small data-it="Sensori, asfalto tiepido, riciclo e mappe">Sensors, warm mix, recycling and roller maps</small>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="#calculator" data-it="Calcola">Estimate</a></li>
+    </ul>
   </nav>
-  <div class="language-switch" role="group" aria-label="Language / Lingua">
-    <button data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-    <button data-lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
+  <div class="header-actions">
+    <div class="language-switch" role="group" aria-label="Language / Lingua">
+      <button data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button data-lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
+    </div>
+    <a class="header-button header-contact" href="#contact" data-it="Contatti">Contact</a>
+    <button class="header-button menu-button" id="menu-open">Menu</button>
   </div>
-  <button class="menu-button" id="menu-open">Menu</button>
 </header>
 
 <!-- Small-screen menu: keep its links the same as the header -->
 <dialog class="mobile-menu" id="mobile-menu" aria-label="Menu">
-  <button id="menu-close" data-it="Chiudi">Close</button>
+  <div class="mobile-menu-top">
+    <span class="brand" aria-hidden="true">I<i>.</i>R<i>.</i>S<i>.</i>S<i>.</i>R<i>.</i>L</span>
+    <button class="header-button" id="menu-close" data-it="Chiudi">Close</button>
+  </div>
   <nav>
-    <a href="#services" data-it="Cosa facciamo">What we do</a>
-    <a href="#layers" data-it="La strada di domani">The future road</a>
-    <a href="#surfaces" data-it="Dove">Where</a>
-    <a href="#calculator" data-it="Calcola">Estimate</a>
+    <a href="#services" data-it="I nostri servizi">Our services</a>
+    <a href="#process" data-it="Come procede un cantiere">How a job runs</a>
+    <a href="#surfaces" data-it="Dove lavoriamo">Where we work</a>
+    <a href="#layers" data-it="Strato per strato">Layer by layer</a>
+    <a href="#technology" data-it="La tecnologia al lavoro">Technology at work</a>
+    <a href="#calculator" data-it="Calcola l’asfalto">Estimate the asphalt</a>
     <a href="#contact" data-it="Contatti">Contact</a>
   </nav>
 </dialog>
@@ -158,7 +215,7 @@
   </section>
 
   <!-- Animated diagrams. Each empty svg is drawn by a file in js/diagrams/ -->
-  <section class="technology" aria-labelledby="technology-title">
+  <section class="technology" id="technology" aria-labelledby="technology-title">
     <h2 id="technology-title" data-it="La tecnologia, al lavoro">The technology, at work</h2>
     <div class="diagram-grid">
       <figure id="diagram-load">
@@ -205,7 +262,7 @@
   </section>
 
   <!-- Steps of a job -->
-  <section class="process" aria-labelledby="process-title">
+  <section class="process" id="process" aria-labelledby="process-title">
     <h2 id="process-title" data-it="Come procede un cantiere">How a job runs</h2>
     <div class="process-line" aria-hidden="true"><i></i></div>
     <ol>
@@ -303,7 +360,7 @@
 
 <!-- Contact details and legal line -->
 <footer id="contact">
-  <div class="footer-name" aria-hidden="true">IRSSRL</div>
+  <div class="footer-name" aria-hidden="true">I<i>.</i>R<i>.</i>S<i>.</i>S<i>.</i>R<i>.</i>L</div>
   <div class="footer-contact">
     <h2 data-it="Parliamo della vostra strada">Tell us about your road</h2>
     <!-- Replace the four "to be added" values with the company's real details -->
@@ -327,7 +384,7 @@
     </dl>
   </div>
   <p class="footer-legal">
-    <span>© 2026 IRSSRL</span>
+    <span>© 2026 I.R.S.S.R.L</span>
     <span data-it="Fotografie: Unsplash">Photography: Unsplash</span>
     <a href="#top" data-it="Torna su">Back to top</a>
   </p>
