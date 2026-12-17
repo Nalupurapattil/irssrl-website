@@ -2,8 +2,11 @@
  * @file Colours and markup shared by the SVG drawings.
  */
 
-/** Accent red for drawings on dark backgrounds (brighter than the brand red). */
-export const DIAGRAM_RED = "#ff4633";
+/** Main colour for drawings on dark backgrounds: a lighter shade of the logo blue. */
+export const DIAGRAM_BLUE = "#5b8aff";
+
+/** Marks heat and weak ground, where blue would give the wrong meaning. */
+export const DIAGRAM_AMBER = "#f0b03f";
 
 /**
  * Creates an SVG text label in English and Italian.

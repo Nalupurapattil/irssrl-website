@@ -7,7 +7,7 @@
 
 import { selectAll } from "../utils/dom.js";
 import { createProjection, createRoundedBox } from "../utils/isometric.js";
-import { createLabel, DIAGRAM_RED } from "../utils/svg.js";
+import { createLabel, DIAGRAM_AMBER } from "../utils/svg.js";
 
 /** Column height per degree. Shared, so the columns stay in true proportion. */
 const UNITS_PER_DEGREE = 0.98;
@@ -76,9 +76,9 @@ export function createHeatDiagram(svg) {
       </linearGradient>
     </defs>
     <g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">${steam.join("")}</g>
-    ${drawColumn({ x: 60, degrees: 160, topColor: "#ff7a68", sideColor: DIAGRAM_RED })}
+    ${drawColumn({ x: 60, degrees: 160, topColor: "#ffd58a", sideColor: DIAGRAM_AMBER })}
     ${drawColumn({ x: 230, degrees: 130, topColor: "#fff", sideColor: "#a9adb3" })}
-    <text x="114" y="165" text-anchor="middle" style="fill:#fff;${valueStyle}">160 °C</text>
+    <text x="114" y="165" text-anchor="middle" style="fill:#131416;${valueStyle}">160 °C</text>
     <text x="284" y="180" text-anchor="middle" style="fill:#131416;${valueStyle}">130 °C</text>
     ${createLabel({ x: 114, y: 291, en: "Hot mix", it: "A caldo", align: "middle" })}
     ${createLabel({ x: 284, y: 291, en: "Warm mix", it: "A tiepido", align: "middle" })}

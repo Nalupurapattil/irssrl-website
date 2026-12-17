@@ -14,7 +14,9 @@
   color-scheme: light;
   --color-ink: #1b1c1e;
   --color-asphalt: #1b1c1e;
-  --color-red: #d4231a;
+  --color-brand: #1543ae; /* Exact blue of the logo. */
+  --color-brand-dark: #0f3287; /* Pressed and pointed-at buttons. */
+  --color-brand-light: #5b8aff; /* Same blue, readable on dark sections. */
   --color-muted: #5b5e63;
   --color-line: #d5d7da;
   --page-padding: max(4vw, 18px);
@@ -91,8 +93,17 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-red);
+  outline: 3px solid var(--color-brand);
   outline-offset: 3px;
+}
+
+/* The brand blue would not show up on dark sections. */
+.hero :focus-visible,
+.layers :focus-visible,
+.technology :focus-visible,
+.footer-contact :focus-visible,
+.footer-legal :focus-visible {
+  outline-color: #fff;
 }
 
 /* Hidden until reached with the keyboard. */
@@ -127,4 +138,14 @@ button {
 .button:hover {
   background: var(--color-ink);
   color: #fff;
+}
+
+/* Main action on the page. */
+.button-primary {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: var(--color-brand-dark);
 }

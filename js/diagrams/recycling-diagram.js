@@ -5,7 +5,7 @@
 
 import { select, selectAll } from "../utils/dom.js";
 import { createProjection, createRoundedBox } from "../utils/isometric.js";
-import { createLabel, DIAGRAM_RED } from "../utils/svg.js";
+import { createLabel, DIAGRAM_BLUE } from "../utils/svg.js";
 
 const PIECE_COUNT = 16;
 const TRAVEL_SPEED = 34; // Drawing units per second.
@@ -56,7 +56,7 @@ export function createRecyclingDiagram(svg) {
 
   const pieces = Array.from({ length: PIECE_COUNT }, (_, index) => {
     // Every third piece is new stone (white); the others are reclaimed asphalt.
-    const color = index % 3 === 0 ? "#fff" : DIAGRAM_RED;
+    const color = index % 3 === 0 ? "#fff" : DIAGRAM_BLUE;
     return `<path d="M-6 -1L-1 -6L6 -3L5 3L-2 5Z" fill="${color}"/>`;
   });
 

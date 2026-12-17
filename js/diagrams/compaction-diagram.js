@@ -8,7 +8,7 @@
 import { selectAll } from "../utils/dom.js";
 import { toPathPoints } from "../utils/isometric.js";
 import { clamp, mixColors } from "../utils/math.js";
-import { createLabel, DIAGRAM_RED } from "../utils/svg.js";
+import { createLabel, DIAGRAM_AMBER, DIAGRAM_BLUE } from "../utils/svg.js";
 
 const COLUMNS = 12;
 const ROWS = 6;
@@ -35,8 +35,8 @@ const EXTRA_PASSES_FOR_WEAK_GROUND = 2.2;
 
 /** Cell colours from untouched to firm, as [red, green, blue]. */
 const UNTOUCHED_COLOR = [92, 62, 52];
-const WEAK_COLOR = [255, 70, 51];
-const FIRM_COLOR = [236, 238, 240];
+const WEAK_COLOR = [240, 176, 63];
+const FIRM_COLOR = [91, 138, 255];
 
 /** Lines that form the roller drum: shadow, body, light side and highlight. */
 const DRUM_LINES = [
@@ -155,7 +155,7 @@ function countPasses(cell, roller) {
 }
 
 /**
- * Chooses a cell's colour: ground, then red while weak, then white when firm.
+ * Chooses a cell's colour: ground, then amber while weak, then blue when firm.
  *
  * @param {number} passes - Times the roller has crossed the cell.
  * @param {number} weakness - 0 to 1.
@@ -167,9 +167,9 @@ function getCellColor(passes, weakness) {
   const firmness = clamp(passes / passesNeeded);
 
   if (firmness < 0.5) {
-    // Weak ground already shows some red before the roller reaches it.
-    const redness = clamp(firmness * 2 + weakness * 0.8);
-    return `rgb(${mixColors(UNTOUCHED_COLOR, WEAK_COLOR, redness)})`;
+    // Weak ground already shows some amber before the roller reaches it.
+    const amberAmount = clamp(firmness * 2 + weakness * 0.8);
+    return `rgb(${mixColors(UNTOUCHED_COLOR, WEAK_COLOR, amberAmount)})`;
   }
   return `rgb(${mixColors(WEAK_COLOR, FIRM_COLOR, firmness * 2 - 1)})`;
 }
@@ -194,9 +194,9 @@ export function createCompactionDiagram(svg) {
     <path d="${getGroundEdgePath()}" fill="#3a2c27"/>
     ${cellShapes.join("")}
     <g class="drum" stroke-linecap="round">${drumShapes.join("")}</g>
-    <path d="M22 34h16v16h-16z" fill="${DIAGRAM_RED}"/>
+    <path d="M22 34h16v16h-16z" fill="${DIAGRAM_AMBER}"/>
     ${createLabel({ x: 46, y: 47, en: "Weak", it: "Debole" })}
-    <path d="M22 60h16v16h-16z" fill="#eceef0"/>
+    <path d="M22 60h16v16h-16z" fill="${DIAGRAM_BLUE}"/>
     ${createLabel({ x: 46, y: 73, en: "Firm", it: "Compatto" })}`;
 
   const cellElements = selectAll(".ground-cell", svg);

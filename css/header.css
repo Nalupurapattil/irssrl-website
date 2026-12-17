@@ -246,6 +246,15 @@ html:not(.js) .nav-group:hover .nav-panel {
   background: #eceef0;
 }
 
+.header-contact {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.header-contact:hover {
+  background: var(--color-brand-dark);
+}
+
 .menu-button {
   display: none;
 }

@@ -10,6 +10,13 @@ footer {
   overflow: hidden;
 }
 
+/* White band, so the name appears in the exact blue of the logo. */
+.footer-brand {
+  overflow: hidden;
+  padding-bottom: clamp(20px, 3vw, 48px);
+  background: #fff;
+}
+
 /* Company name drawn in perspective, like lettering painted on a road. */
 .footer-name {
   font-size: 34vw;
@@ -22,7 +29,7 @@ footer {
   margin-left: -0.05em;
   transform: perspective(90vw) rotateX(38deg);
   transform-origin: 50% 100%;
-  color: #f3f3f0;
+  color: var(--color-brand);
 }
 
 .footer-contact {

@@ -3,7 +3,7 @@
  */
 
 .calculator {
-  background: var(--color-red);
+  background: var(--color-brand);
   color: #fff;
   display: grid;
   grid-template-columns: 1fr 1.25fr;

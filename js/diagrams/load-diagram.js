@@ -6,7 +6,7 @@
  */
 
 import { select, selectAll } from "../utils/dom.js";
-import { createLabel, DIAGRAM_RED } from "../utils/svg.js";
+import { createLabel, DIAGRAM_BLUE } from "../utils/svg.js";
 
 const VIEW_WIDTH = 640;
 
@@ -35,7 +35,7 @@ const FIRST_SENSOR_X = 32;
 const SENSOR_SPACING = 48;
 const SENSOR_RADIUS = 3.4;
 
-/** Strain above which a sensor lights up red. */
+/** Strain above which a sensor lights up blue. */
 const SENSOR_THRESHOLD = 0.3;
 
 const STRAIN_SPREAD = 15; // How widely one axle's strain spreads along the road.
@@ -61,7 +61,7 @@ function drawTruck() {
     <g class="truck">
       <path d="M-18 62a6 6 0 0 1 6-6H126a6 6 0 0 1 6 6V118H-18Z" fill="#eceef0"/>
       <path d="M-18 104H132V118H-18Z" fill="#b9bdc2"/>
-      <path d="M140 72a6 6 0 0 1 6-6H184c6 0 9 3 11 8l8 22a8 8 0 0 1 1 4V122H140Z" fill="${DIAGRAM_RED}"/>
+      <path d="M140 72a6 6 0 0 1 6-6H184c6 0 9 3 11 8l8 22a8 8 0 0 1 1 4V122H140Z" fill="${DIAGRAM_BLUE}"/>
       <path d="M170 74H184c3 0 4 1 5 4l7 18H170Z" fill="#17181b"/>
       <path d="M-14 118H200V125H-14Z" fill="#5a5e64"/>
       ${wheels.join("")}
@@ -107,8 +107,8 @@ export function createLoadDiagram(svg) {
   svg.innerHTML = `
     <defs>
       <linearGradient id="pressure-fade" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="${DIAGRAM_RED}" stop-opacity=".85"/>
-        <stop offset="1" stop-color="${DIAGRAM_RED}" stop-opacity="0"/>
+        <stop stop-color="${DIAGRAM_BLUE}" stop-opacity=".85"/>
+        <stop offset="1" stop-color="${DIAGRAM_BLUE}" stop-opacity="0"/>
       </linearGradient>
     </defs>
     ${bands.join("")}
@@ -116,7 +116,7 @@ export function createLoadDiagram(svg) {
     <path d="M0 ${FIBRE_Y}H${VIEW_WIDTH}" stroke="#fff" stroke-width="1.6"/>
     ${sensorDots.join("")}
     ${drawTruck()}
-    <path class="strain-curve" fill="none" stroke="${DIAGRAM_RED}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path class="strain-curve" fill="none" stroke="${DIAGRAM_BLUE}" stroke-width="2.6" stroke-linejoin="round"/>
     ${createLabel({ x: 16, y: 290, en: "Strain along the fibre", it: "Deformazione lungo la fibra" })}`;
 
   const truck = select(".truck", svg);
@@ -139,7 +139,7 @@ export function createLoadDiagram(svg) {
     sensors.forEach((sensor, index) => {
       const strain = getStrain(sensorPositions[index], truckX);
       sensor.setAttribute("r", (SENSOR_RADIUS * (1 + strain)).toFixed(1));
-      sensor.setAttribute("fill", strain > SENSOR_THRESHOLD ? DIAGRAM_RED : "#fff");
+      sensor.setAttribute("fill", strain > SENSOR_THRESHOLD ? DIAGRAM_BLUE : "#fff");
     });
 
     const curvePoints = [];

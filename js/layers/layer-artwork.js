@@ -6,14 +6,14 @@
  */
 
 import { createRandomGenerator } from "../utils/math.js";
-import { DIAGRAM_RED } from "../utils/svg.js";
+import { DIAGRAM_BLUE } from "../utils/svg.js";
 
 /** Any fixed seed works. This one spreads the recycled pieces evenly. */
 const RECYCLED_PIECES_SEED = 41;
 const RECYCLED_PIECES_COUNT = 60;
 
-/** Share of recycled pieces drawn red. The others are dark stone. */
-const RED_PIECE_SHARE = 0.6;
+/** Share of recycled pieces drawn blue. The others are dark stone. */
+const BLUE_PIECE_SHARE = 0.6;
 
 /** @returns {string} Dashed centre line and two edge lines. */
 function drawLaneMarkings() {
@@ -37,7 +37,7 @@ function drawFibreSensors() {
 
   return `
     <path d="M12 100V14a6 6 0 0 1 12 0V86a6 6 0 0 0 12 0V14a6 6 0 0 1 12 0V86a6 6 0 0 0 12 0V14a6 6 0 0 1 12 0V86a6 6 0 0 0 12 0V0"
-      fill="none" stroke="${DIAGRAM_RED}" stroke-width="1.5"/>
+      fill="none" stroke="${DIAGRAM_BLUE}" stroke-width="1.5"/>
     ${sensors.join("")}`;
 }
 
@@ -60,7 +60,7 @@ function drawRecycledPieces() {
       const y = (centreY + Math.sin(angle) * distance).toFixed(1);
       return `${x} ${y}`;
     });
-    const color = random() > 1 - RED_PIECE_SHARE ? DIAGRAM_RED : "#101113";
+    const color = random() > 1 - BLUE_PIECE_SHARE ? DIAGRAM_BLUE : "#101113";
     return `<path d="M${corners.join("L")}Z" fill="${color}"/>`;
   };
 
@@ -76,7 +76,7 @@ function drawGeogrid() {
     const position = (index + 1) * spacing;
     return `M${position} 0V100M0 ${position}H100`;
   });
-  return `<path d="${lines.join("")}" stroke="${DIAGRAM_RED}" stroke-width="1.3" fill="none"/>`;
+  return `<path d="${lines.join("")}" stroke="${DIAGRAM_BLUE}" stroke-width="1.3" fill="none"/>`;
 }
 
 /** @returns {string} Dashed rings suggesting load spreading into the ground. */

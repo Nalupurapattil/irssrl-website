@@ -194,7 +194,7 @@
   transition: color 0.4s;
 }
 
-/* Leader line: grey at rest, with a red line that grows over it when active. */
+/* Leader line: grey at rest, with a blue line that grows over it when active. */
 .layer-label::before,
 .layer-label::after {
   content: "";
@@ -206,7 +206,7 @@
 
 .layer-label::after {
   height: 2px;
-  background: #ff4633;
+  background: var(--color-brand-light);
   transform: scaleX(0);
   transform-origin: 0 0;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
