@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!--
+  IRSSRL website: the whole page is in this file.
+
+  Text:      English is written in the page, Italian in the data-it attribute of
+             the same element. Change both together.
+  Styles:    css/, one file per section
+  Behaviour: js/, started by js/main.js
+  More:      see README.md
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRSSRL road construction</title>
+<meta name="claude:search" content="Website of a pavement and road construction company. Visitors read about its services, scroll through a 3D road that opens layer by layer, watch animated diagrams of paving technology, and estimate the asphalt a job needs. Large road photography, white and asphalt grounds, red accent, English and Italian.">
+<meta name="description" content="Road construction and asphalt paving, with smarter materials and machines in every layer.">
+<!-- Client preview: remove this line when the site goes live -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1c1e">
+<meta property="og:title" content="IRSSRL road construction">
+<meta property="og:image" content="https://nalupurapattil.github.io/irssrl-website/img/social-preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4231a'/%3E%3Cpath d='M14.5 3h3v7h-3zM14 13h4v8h-4zM13.5 24h5v8h-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Order matters: base first, responsive last -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/services.css">
+<link rel="stylesheet" href="css/layers.css">
+<link rel="stylesheet" href="css/technology.css">
+<link rel="stylesheet" href="css/process.css">
+<link rel="stylesheet" href="css/surfaces.css">
+<link rel="stylesheet" href="css/calculator.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip-link" href="#services" data-it="Vai al contenuto">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="IRSSRL"><b>IRS</b><span>SRL</span></a>
+  <nav aria-label="Menu">
+    <a href="#services" data-it="Cosa facciamo">What we do</a>
+    <a href="#layers" data-it="La strada di domani">The future road</a>
+    <a href="#surfaces" data-it="Dove">Where</a>
+    <a href="#calculator" data-it="Calcola">Estimate</a>
+    <a href="#contact" data-it="Contatti">Contact</a>
+  </nav>
+  <div class="language-switch" role="group" aria-label="Language / Lingua">
+    <button data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+    <button data-lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
+  </div>
+  <button class="menu-button" id="menu-open">Menu</button>
+</header>
+
+<!-- Small-screen menu: keep its links the same as the header -->
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menu">
+  <button id="menu-close" data-it="Chiudi">Close</button>
+  <nav>
+    <a href="#services" data-it="Cosa facciamo">What we do</a>
+    <a href="#layers" data-it="La strada di domani">The future road</a>
+    <a href="#surfaces" data-it="Dove">Where</a>
+    <a href="#calculator" data-it="Calcola">Estimate</a>
+    <a href="#contact" data-it="Contatti">Contact</a>
+  </nav>
+</dialog>
+
+<main>
+  <!-- Opening photo and headline -->
+  <section class="hero" id="top">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/red-roller-mobile.webp">
+      <img src="img/red-roller-2600.webp" srcset="img/red-roller-1600.webp 1600w, img/red-roller-2600.webp 2600w, img/red-roller-3840.webp 3840w" sizes="max(100vw,150vh)" width="2600" height="1733" fetchpriority="high" alt="A red road roller compacting fresh black asphalt">
+    </picture>
+    <div class="hero-text">
+      <h1 data-it="Costruiamo le strade di domani">We build the roads ahead</h1>
+      <div>
+        <p data-it="Costruzione di strade e pavimentazioni in asfalto, con materiali e macchine più intelligenti in ogni strato.">Road construction and asphalt paving, with smarter materials and machines in every layer.</p>
+        <a class="button" href="#layers" data-it="Guarda dentro la strada">See inside the road</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do: list of services -->
+  <section class="services" id="services">
+    <img src="img/yellow-roller-1000.webp" srcset="img/yellow-roller-1000.webp 1000w, img/yellow-roller-2000.webp 2000w" sizes="(max-width:860px) 100vw, 50vw" width="2000" height="3000" loading="lazy" alt="A yellow roller parked on newly laid asphalt under a white sky">
+    <div>
+      <h2 data-it="Dal terreno nudo alla segnaletica">From bare ground to painted line</h2>
+      <p class="lead" data-it="Una sola impresa per l’intera pavimentazione: chi prepara il fondo risponde anche della superficie.">One company for the whole pavement, so the people who prepare the ground also answer for the surface.</p>
+      <dl>
+        <div>
+          <dt data-it="Nuove strade">New roads</dt>
+          <dd data-it="Scavo, fondazione e strati in conglomerato bituminoso, fino all’apertura al traffico.">Earthworks, foundation and asphalt courses, through to opening day.</dd>
+        </div>
+        <div>
+          <dt data-it="Rifacimenti">Resurfacing</dt>
+          <dd data-it="Fresatura del manto usurato e stesa di quello nuovo, una corsia alla volta se la strada resta aperta.">Milling out the worn course and laying a new one, lane by lane where traffic must keep moving.</dd>
+        </div>
+        <div>
+          <dt data-it="Risanamento profondo">Deep repair</dt>
+          <dd data-it="Dove cede la fondazione, si ricostruisce da sotto invece di rattoppare sopra.">Where the foundation has failed, rebuilding from below instead of patching on top.</dd>
+        </div>
+        <div>
+          <dt data-it="Piazzali e aree industriali">Yards and industrial areas</dt>
+          <dd data-it="Pavimentazioni per mezzi pesanti fermi, manovre strette e carichi concentrati.">Pavement for parked trucks, tight turning and concentrated loads.</dd>
+        </div>
+        <div>
+          <dt data-it="Finiture e segnaletica">Finishing and markings</dt>
+          <dd data-it="Cordoli, chiusini in quota, sigillature e segnaletica orizzontale.">Kerbs, covers set to level, joint sealing and road markings.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- The road that opens layer by layer. Keep the items in the same order as
+       js/layers/layer-data.js -->
+  <section class="layers" id="layers">
+    <div class="layers-stage">
+      <div class="layers-text">
+        <h2 data-it="La strada di domani, strato per strato">The future road, layer by layer</h2>
+        <ol>
+          <li data-name-en="Wearing course" data-name-it="Usura" data-thickness-en="3–5 cm" data-thickness-it="3–5 cm">
+            <h3 data-it="Asfalto drenante e silenzioso">Asphalt that drains and stays quiet</h3>
+            <p data-it="Le miscele a vuoti aperti lasciano passare l’acqua attraverso la superficie: meno spruzzi sotto la pioggia e meno rumore di rotolamento.">Open-graded mixes let rain pass through the surface instead of pooling on it. Less spray in the wet, less tyre noise all year.</p>
+          </li>
+          <li data-name-en="Binder course" data-name-it="Binder" data-thickness-en="5–8 cm" data-thickness-it="5–8 cm">
+            <h3 data-it="Fibra ottica dentro la strada">Fibre optics inside the road</h3>
+            <p data-it="I sensori annegati tra gli strati misurano deformazione e temperatura sotto traffico, così la manutenzione può arrivare prima delle crepe.">Sensors embedded between the courses read strain and temperature under live traffic, so maintenance can come before the cracks do.</p>
+          </li>
+          <li data-name-en="Base course" data-name-it="Base" data-thickness-en="8–15 cm" data-thickness-it="8–15 cm">
+            <h3 data-it="La vecchia strada in quella nuova">The old road, inside the new one</h3>
+            <p data-it="L’asfalto fresato dal manto usurato rientra nella nuova miscela: servono meno pietrisco e meno bitume nuovi.">Asphalt milled from the worn surface goes back into the new mix, so less fresh stone and bitumen has to be brought in.</p>
+          </li>
+          <li data-name-en="Sub-base" data-name-it="Fondazione" data-thickness-en="15–30 cm" data-thickness-it="15–30 cm">
+            <h3 data-it="Riciclata a freddo, sul posto">Recycled cold, in place</h3>
+            <p data-it="Bitume schiumato e cemento legano la fondazione esistente dove si trova, e una geogriglia distribuisce il carico. Meno camion, meno cava.">Foamed bitumen and cement bind the existing foundation where it lies, and a geogrid spreads the load. Fewer trucks, less quarrying.</p>
+          </li>
+          <li data-name-en="Subgrade" data-name-it="Sottofondo" data-thickness-en="Natural ground" data-thickness-it="Terreno naturale">
+            <h3 data-it="Prima di tutto, un terreno solido">Firm ground before anything else</h3>
+            <p data-it="Il terreno naturale viene sagomato e compattato finché porta in modo uniforme. Ogni strato sopra dipende da questo.">The natural ground is shaped and compacted until it carries evenly. Every layer above depends on it.</p>
+          </li>
+        </ol>
+        <p class="layers-footnote" data-it="Spessori tipici. Quelli reali li definisce il progetto.">Typical thicknesses. The design sets the real ones.</p>
+      </div>
+      <div class="layers-scene">
+        <svg class="layers-rings" viewBox="-500 -300 1000 600" aria-hidden="true">
+          <ellipse rx="130" ry="52"/>
+          <ellipse rx="215" ry="86"/>
+          <ellipse rx="300" ry="120"/>
+          <ellipse rx="385" ry="154"/>
+          <ellipse rx="470" ry="188"/>
+        </svg>
+        <!-- js/layers/layers-section.js adds the slabs and labels here -->
+        <div class="layers-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated diagrams. Each empty svg is drawn by a file in js/diagrams/ -->
+  <section class="technology" aria-labelledby="technology-title">
+    <h2 id="technology-title" data-it="La tecnologia, al lavoro">The technology, at work</h2>
+    <div class="diagram-grid">
+      <figure id="diagram-load">
+        <svg viewBox="0 0 640 300" role="img" aria-label="A truck drives over the road and the fibre below shows the strain under each axle"></svg>
+        <figcaption>
+          <h3 data-it="La strada sente ogni asse">The road feels every axle</h3>
+          <p data-it="Un cavo in fibra ottica rileva la deformazione lungo tutto il percorso: si vede dove passa ogni carico e quanto preme.">One fibre cable picks up strain along its whole length, showing where each load is and how hard it presses.</p>
+        </figcaption>
+      </figure>
+      <figure id="diagram-heat">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Hot mix at about 160 degrees beside warm mix at about 130 degrees"></svg>
+        <figcaption>
+          <h3 data-it="Meno calore, stesso asfalto">Less heat, same asphalt</h3>
+          <p data-it="L’asfalto tiepido si produce a circa 20–40 °C in meno: meno combustibile, meno fumi per chi lavora.">Warm mix is made roughly 20–40 °C cooler, so it burns less fuel and gives crews less fume.</p>
+        </figcaption>
+      </figure>
+      <figure id="diagram-recycling">
+        <svg viewBox="20 40 380 236" role="img" aria-label="Old asphalt circulating from milling to crushing, mixing and paving"></svg>
+        <figcaption>
+          <h3 data-it="Un materiale che torna in strada">A material that comes back</h3>
+          <p data-it="L’asfalto è riciclabile: si fresa, si frantuma, si rimescola e si stende di nuovo.">Asphalt can be recycled: milled, crushed, remixed and laid again.</p>
+        </figcaption>
+      </figure>
+      <figure id="diagram-compaction">
+        <svg viewBox="0 0 640 300" role="img" aria-label="A roller crosses a grid of ground, turning weak red cells into firm white ones"></svg>
+        <figcaption>
+          <h3 data-it="Ogni passata, su una mappa">Every roller pass, on a map</h3>
+          <p data-it="I rulli con GPS e accelerometri misurano la rigidezza mentre lavorano. I punti deboli restano rossi finché non sono corretti.">Rollers with GPS and accelerometers measure stiffness as they work. Weak spots stay red until they are fixed.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Full-width photo: bitumen between the layers -->
+  <section class="bitumen">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/bitumen-truck-mobile.webp">
+      <img src="img/bitumen-truck-2600.webp" srcset="img/bitumen-truck-1600.webp 1600w, img/bitumen-truck-2600.webp 2600w, img/bitumen-truck-3840.webp 3840w" sizes="100vw" width="2600" height="1950" loading="lazy" alt="A tanker truck spraying dark bitumen over one lane of a straight road through open country">
+    </picture>
+    <div>
+      <h2 data-it="Metà del lavoro non si vede">Half the work is never seen</h2>
+      <p data-it="Un velo di bitume unisce ogni strato al successivo. Se manca, gli strati scorrono e la strada si rompe presto.">A film of bitumen ties each layer to the next. Skip it and the layers slip, and the road breaks early.</p>
+    </div>
+  </section>
+
+  <!-- Steps of a job -->
+  <section class="process" aria-labelledby="process-title">
+    <h2 id="process-title" data-it="Come procede un cantiere">How a job runs</h2>
+    <div class="process-line" aria-hidden="true"><i></i></div>
+    <ol>
+      <li>
+        <b data-it="Rilievo">Survey</b>
+        <span data-it="Carotaggi, portanza e traffico previsto.">Cores, bearing tests and expected traffic.</span>
+      </li>
+      <li>
+        <b data-it="Progetto">Design</b>
+        <span data-it="Spessori e miscele scelti per quel carico.">Thickness and mixes chosen for that load.</span>
+      </li>
+      <li>
+        <b data-it="Preparazione">Prepare</b>
+        <span data-it="Fresatura, scavo e fondazione compattata.">Milling, digging and a compacted foundation.</span>
+      </li>
+      <li>
+        <b data-it="Stesa">Pave</b>
+        <span data-it="Uno strato alla volta, a temperatura controllata.">One course at a time, at checked temperature.</span>
+      </li>
+      <li>
+        <b data-it="Consegna">Hand over</b>
+        <span data-it="Prove, segnaletica e apertura al traffico.">Tests, markings and opening to traffic.</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Gallery of road types -->
+  <section class="surfaces" id="surfaces">
+    <h2 data-it="Ogni superficie ha il suo carico">Every surface carries a different load</h2>
+    <div class="surface-gallery">
+      <article tabindex="0" class="is-active">
+        <img src="img/highway.webp" width="1800" height="1500" loading="lazy" alt="Motorway seen from above, running through green trees">
+        <div>
+          <h3 data-it="Strade e autostrade">Highways</h3>
+          <p data-it="Milioni di assi pesanti nell’arco della vita utile.">Millions of heavy axles over a design life.</p>
+        </div>
+      </article>
+      <article tabindex="0">
+        <img src="img/zebra-crossing.webp" width="1800" height="1500" loading="lazy" alt="White zebra crossing stripes on dark asphalt">
+        <div>
+          <h3 data-it="Vie urbane">City streets</h3>
+          <p data-it="Frenate, sottoservizi e residenti che devono dormire.">Braking, buried pipes and residents who need to sleep.</p>
+        </div>
+      </article>
+      <article tabindex="0">
+        <img src="img/cycle-lane.webp" width="1800" height="1500" loading="lazy" alt="White bicycle symbol painted on a red cycle lane">
+        <div>
+          <h3 data-it="Piste ciclabili">Cycle lanes</h3>
+          <p data-it="Carichi leggeri, regolarità e colore che dura.">Light loads, a smooth ride and colour that lasts.</p>
+        </div>
+      </article>
+      <article tabindex="0">
+        <img src="img/runway.webp" width="1800" height="1500" loading="lazy" alt="Airport runway seen from above at dusk">
+        <div>
+          <h3 data-it="Piste e grandi superfici">Runways and large areas</h3>
+          <p data-it="Carichi estremi e tolleranze di pochi millimetri.">Extreme loads and tolerances of a few millimetres.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Asphalt calculator. Formula: js/calculator/estimate.js -->
+  <section class="calculator" id="calculator">
+    <form id="calculator-form">
+      <h2 data-it="Quanto asfalto serve?">How much asphalt will it take?</h2>
+      <label for="road-length"><span data-it="Lunghezza">Length</span><output id="road-length-value"></output></label>
+      <input type="range" id="road-length" min="50" max="5000" step="50" value="1200">
+      <label for="road-width"><span data-it="Larghezza">Width</span><output id="road-width-value"></output></label>
+      <input type="range" id="road-width" min="2" max="25" step="0.5" value="7.5">
+      <label for="asphalt-thickness"><span data-it="Spessore dell’asfalto">Asphalt thickness</span><output id="asphalt-thickness-value"></output></label>
+      <input type="range" id="asphalt-thickness" min="3" max="30" step="1" value="10">
+    </form>
+    <div class="calculator-results" aria-live="polite">
+      <p class="calculator-tonnes"><strong id="result-tonnes"></strong> <span data-it="tonnellate">tonnes</span></p>
+      <ul>
+        <li>
+          <b id="result-area"></b>
+          <span data-it="di superficie">of surface</span>
+        </li>
+        <li>
+          <b id="result-volume"></b>
+          <span data-it="di asfalto compattato">of compacted asphalt</span>
+        </li>
+        <li>
+          <b id="result-trucks"></b>
+          <span data-it="viaggi di camion da 28&nbsp;t">truckloads of 28&nbsp;t</span>
+        </li>
+      </ul>
+      <button class="button" id="copy-estimate" type="button" data-it="Copia per la richiesta">Copy for your enquiry</button>
+      <p class="small-print" id="copy-status" role="status"></p>
+      <p class="small-print" data-it="Stima a 2,4 t/m³. Il progetto definisce i valori reali.">Estimated at 2.4 t/m³. The design sets the real figures.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Contact details and legal line -->
+<footer id="contact">
+  <div class="footer-name" aria-hidden="true">IRSSRL</div>
+  <div class="footer-contact">
+    <h2 data-it="Parliamo della vostra strada">Tell us about your road</h2>
+    <!-- Replace the four "to be added" values with the company's real details -->
+    <dl>
+      <div>
+        <dt data-it="Telefono">Phone</dt>
+        <dd data-it="Da inserire">To be added</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd data-it="Da inserire">To be added</dd>
+      </div>
+      <div>
+        <dt data-it="Sede">Office</dt>
+        <dd data-it="Da inserire">To be added</dd>
+      </div>
+      <div>
+        <dt data-it="Partita IVA">VAT number</dt>
+        <dd data-it="Da inserire">To be added</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="footer-legal">
+    <span>© 2026 IRSSRL</span>
+    <span data-it="Fotografie: Unsplash">Photography: Unsplash</span>
+    <a href="#top" data-it="Torna su">Back to top</a>
+  </p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

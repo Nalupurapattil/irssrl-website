@@ -1,0 +1,126 @@
+/**
+ * Site header, language switch and full-screen mobile menu.
+ */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 12px var(--page-padding);
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+}
+
+.site-header.is-solid {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 1px var(--color-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  text-decoration: none;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand b {
+  font-weight: 900;
+  background: var(--color-red);
+  color: #fff;
+  padding: 9px 7px 4px 9px;
+}
+
+.brand span {
+  font-weight: 800;
+  background: #fff;
+  color: var(--color-ink);
+  padding: 9px 9px 4px 7px;
+}
+
+.site-header.is-solid .brand span {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 28px;
+}
+
+.site-header nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  padding-block: 10px;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.language-switch {
+  display: flex;
+}
+
+.language-switch button {
+  min-width: 40px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.language-switch [aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.menu-button {
+  display: none;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* Full-screen <dialog>; the resets remove the browser's default box. */
+.mobile-menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 14px var(--page-padding);
+  background: var(--color-red);
+  color: #fff;
+}
+
+.mobile-menu button {
+  display: block;
+  margin-left: auto;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.mobile-menu nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 9vh;
+}
+
+.mobile-menu nav a {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}

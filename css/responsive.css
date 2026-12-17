@@ -1,0 +1,205 @@
+/**
+ * Changes for smaller screens and for viewers who prefer less motion.
+ *
+ * Loaded last, so these rules override the ones in the section files.
+ *   up to 1000px: small laptops and tablets (menu button replaces the links)
+ *   up to 860px:  tablets and phones (single column)
+ *   up to 760px:  phones (cropped photos, larger text in diagrams)
+ */
+
+@media (max-width: 1000px) {
+  .site-header nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .site-header {
+    gap: 14px;
+  }
+
+  .services dl div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .services img {
+    height: 108vw;
+    object-position: 50% 92%;
+  }
+
+  .services > div {
+    padding-inline: var(--page-padding);
+  }
+
+  .layers-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 8px;
+    padding-top: 84px;
+  }
+
+  .layers-text h2 {
+    font-size: 31px;
+  }
+
+  .layers-text ol {
+    margin-top: 14px;
+  }
+
+  .layers-text li p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .layers-footnote {
+    display: none;
+  }
+
+  .layers-scene {
+    --stack-width: min(62vw, calc((100svh - 350px) / 1.34));
+  }
+
+  .layer-label {
+    font-size: 15px;
+    min-height: 36px;
+  }
+
+  .layer-label small {
+    font-size: 14px;
+  }
+
+  .layer-label:not(.is-active) small {
+    display: none;
+  }
+
+  .diagram-grid figure,
+  #diagram-load,
+  #diagram-compaction {
+    grid-column: 1 / -1;
+  }
+
+  .diagram-grid svg {
+    height: auto;
+    flex: none;
+  }
+
+  .diagram-grid figcaption {
+    padding: 18px 18px 20px;
+  }
+
+  .diagram-grid text {
+    font-size: 17px;
+  }
+
+  .bitumen div {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+  }
+
+  .process ol {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .process span {
+    max-width: none;
+  }
+
+  .surface-gallery {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .surface-gallery article,
+  .surface-gallery article.is-active {
+    flex: none;
+    height: 62vw;
+    min-height: 250px;
+  }
+
+  .surface-gallery img {
+    width: 100%;
+  }
+
+  .calculator,
+  .footer-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero img {
+    object-position: 30% 40%;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgb(15 16 18 / 0.6), transparent 18%),
+      linear-gradient(0deg, rgb(18 19 21 / 0.96) 26%, rgb(18 19 21 / 0.6) 46%, transparent 64%);
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 16vw, 110px);
+  }
+
+  .hero-text div {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+
+  .bitumen img {
+    height: 150vw;
+    object-position: 50% 60%;
+  }
+
+  .bitumen::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgb(18 19 21 / 0.9) 60%);
+  }
+
+  .bitumen div {
+    bottom: 0;
+    z-index: 1;
+    align-content: space-between;
+    padding-bottom: 28px;
+  }
+
+  .bitumen p {
+    color: #fff;
+  }
+
+  #diagram-load text,
+  #diagram-compaction text {
+    font-size: 25px;
+  }
+
+  .calculator-results ul {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

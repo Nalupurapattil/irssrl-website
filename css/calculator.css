@@ -1,0 +1,115 @@
+/**
+ * Asphalt calculator: sliders and results.
+ */
+
+.calculator {
+  background: var(--color-red);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(36px, 7vw, 130px);
+  padding: clamp(60px, 8vw, 128px) var(--page-padding);
+  align-items: end;
+}
+
+.calculator h2 {
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.calculator label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.calculator output {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slider. The track is a thin line inside a 44px area that is easy to
+   touch. */
+.calculator input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(#fff, #fff) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+.calculator input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 36px;
+  background: var(--color-ink);
+  border: 3px solid #fff;
+  border-radius: 3px;
+}
+
+.calculator input::-moz-range-thumb {
+  width: 16px;
+  height: 32px;
+  background: var(--color-ink);
+  border: 3px solid #fff;
+  border-radius: 3px;
+}
+
+.calculator :focus-visible {
+  outline-color: #fff;
+}
+
+.calculator-tonnes {
+  line-height: 1;
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.calculator-tonnes strong {
+  display: block;
+  font-size: clamp(88px, 15.5vw, 270px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  margin: 0 0 0.06em -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator-results ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: clamp(22px, 3vw, 44px) 0 28px;
+  padding-top: 18px;
+  border-top: 2px solid #fff;
+}
+
+.calculator-results li b {
+  display: block;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.calculator-results li span {
+  line-height: 1.3;
+  display: block;
+}
+
+.small-print {
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* Stops the empty copy message leaving a gap. */
+.small-print:empty {
+  display: none;
+}

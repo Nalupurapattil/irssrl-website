@@ -1,0 +1,123 @@
+/**
+ * Foundations: font, shared colours, default element styles and buttons.
+ */
+
+@font-face {
+  font-family: Overpass;
+  src: url(../fonts/overpass.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Colours and spacing used across the site. Change the brand colours here. */
+:root {
+  color-scheme: light;
+  --color-ink: #1b1c1e;
+  --color-asphalt: #1b1c1e;
+  --color-red: #d4231a;
+  --color-muted: #5b5e63;
+  --color-line: #d5d7da;
+  --page-padding: max(4vw, 18px);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font: 17px/1.55 Overpass, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(34px, 4.6vw, 68px);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+/* Hidden until reached with the keyboard. */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 30;
+  background: #fff;
+  padding: 12px 18px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 26px 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--color-ink);
+  color: #fff;
+}

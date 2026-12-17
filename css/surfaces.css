@@ -1,0 +1,98 @@
+/**
+ * Expanding photo gallery of road types.
+ */
+
+.surfaces {
+  padding: clamp(60px, 8vw, 128px) 0 0;
+}
+
+.surfaces h2 {
+  margin: 0 var(--page-padding) clamp(28px, 4vw, 60px);
+  max-width: 15em;
+}
+
+.surface-gallery {
+  display: flex;
+  height: min(78vh, 780px);
+  gap: 4px;
+}
+
+.surface-gallery article {
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+  color: #fff;
+  background: var(--color-asphalt);
+  transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.surface-gallery article.is-active {
+  flex-grow: 3.2;
+}
+
+.surface-gallery article:focus-visible {
+  outline-offset: -6px;
+  outline-color: #fff;
+}
+
+/* Photos keep a fixed width, so they are revealed rather than stretched when
+   a panel widens. */
+.surface-gallery img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: max(100%, 62vw);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(-50%);
+}
+
+.surface-gallery article::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(0deg, rgb(15 16 18 / 0.9), transparent);
+}
+
+.surface-gallery article div {
+  position: absolute;
+  z-index: 1;
+  inset: auto 24px 22px;
+}
+
+.surface-gallery h3 {
+  font-size: clamp(21px, 2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.surface-gallery p {
+  margin-top: 8px;
+  max-width: 26em;
+  line-height: 1.45;
+}
+
+@media (min-width: 861px) {
+  .js .surface-gallery p {
+    height: 2.9em;
+    width: 25em;
+    max-width: 36vw;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .js .surface-gallery .is-active p {
+    opacity: 1;
+    transition-delay: 0.25s;
+  }
+
+  .js .surface-gallery article:not(.is-active) h3 {
+    transform: translateY(calc(2.9em * 0.8));
+  }
+
+  .surface-gallery h3 {
+    transition: transform 0.5s;
+  }
+}

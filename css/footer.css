@@ -1,0 +1,67 @@
+/**
+ * Contact details and legal line.
+ */
+
+footer {
+  color: #fff;
+  background: #1b1c1e url(../img/asphalt-texture.webp) center / cover;
+  background-color: #55585c;
+  background-blend-mode: multiply;
+  overflow: hidden;
+}
+
+/* Company name drawn in perspective, like lettering painted on a road. */
+.footer-name {
+  font-size: 29.5vw;
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  padding-top: 0.2em;
+  margin-left: -0.05em;
+  transform: perspective(90vw) rotateX(38deg);
+  transform-origin: 50% 100%;
+  color: #f3f3f0;
+}
+
+.footer-contact {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 32px clamp(36px, 7vw, 130px);
+  padding: clamp(44px, 6vw, 90px) var(--page-padding) clamp(40px, 5vw, 72px);
+}
+
+.footer-contact dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+
+.footer-contact dl div {
+  border-top: 2px solid #fff;
+  padding: 12px 0 26px;
+}
+
+.footer-contact dt {
+  font-weight: 800;
+}
+
+.footer-contact dd {
+  color: #dcdde0;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 20px var(--page-padding);
+  background: var(--color-asphalt);
+  font-size: 15px;
+  color: #c6c8cc;
+}
+
+.footer-legal a {
+  margin-left: auto;
+  padding-block: 4px;
+}

@@ -1,0 +1,50 @@
+/**
+ * "From bare ground to painted line": photo and list of services.
+ */
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.services img {
+  width: 100%;
+  height: 100%;
+  max-height: 1080px;
+  object-fit: cover;
+  object-position: 50% 88%;
+}
+
+.services > div {
+  padding: clamp(56px, 8vw, 128px) var(--page-padding) clamp(48px, 6vw, 96px) clamp(24px, 5vw, 88px);
+  align-self: center;
+}
+
+.lead {
+  margin-top: 22px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.45;
+  max-width: 32em;
+}
+
+.services dl {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.services dl div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 4px 24px;
+  padding: 18px 0 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.services dt {
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.services dd {
+  color: var(--color-muted);
+  line-height: 1.5;
+}

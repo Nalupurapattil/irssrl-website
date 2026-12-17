@@ -1,0 +1,78 @@
+/**
+ * Bitumen photo and the steps of a job.
+ */
+
+.bitumen {
+  position: relative;
+}
+
+.bitumen img {
+  width: 100%;
+  height: min(75vw, 118vh);
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.bitumen div {
+  position: absolute;
+  inset: 0 var(--page-padding) auto;
+  padding-top: clamp(48px, 5.5vw, 92px);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px 40px;
+  align-items: start;
+}
+
+.bitumen p {
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 27em;
+}
+
+.process {
+  background: var(--color-asphalt);
+  color: #fff;
+  padding: clamp(56px, 7vw, 110px) 0 clamp(56px, 7vw, 104px);
+}
+
+.process h2,
+.process ol {
+  margin-inline: var(--page-padding);
+}
+
+/* Dashed road line. js/scroll-effects.js sets --progress to paint it white. */
+.process-line {
+  margin: clamp(30px, 4.5vw, 64px) 0 clamp(22px, 2.6vw, 38px);
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #3b3d41 0 7vw, transparent 7vw 11vw);
+}
+
+.process-line i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: repeating-linear-gradient(90deg, #fff 0 7vw, transparent 7vw 11vw);
+  clip-path: inset(0 calc(100% - var(--progress, 1) * 100%) 0 0);
+}
+
+.process ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+}
+
+.process b {
+  display: block;
+  font-size: clamp(21px, 1.8vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.process span {
+  display: block;
+  margin-top: 4px;
+  color: #c6c8cc;
+  line-height: 1.5;
+  max-width: 17em;
+}
