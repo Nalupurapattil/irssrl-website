@@ -25,7 +25,8 @@ Run it after any change in `build/` or `src/`, then commit the generated files.
 | Phone, email, address, VAT number, form service | `build/config.py` |
 | Any text, in both languages | `build/content.py` |
 | Real projects for "Lavori realizzati" | `PROJECTS` in `build/content.py` |
-| Colours, type sizes, spacing, radii, motion | `src/css/tokens.css` |
+| Colours, type sizes, spacing, radii, motion timing | `src/css/tokens.css` |
+| Entrance and hover animations | `src/css/motion.css` |
 | Page layout and sections | `build/render.py` and `src/css/` |
 | Menu, form and map behaviour | `src/js/main.js` |
 
@@ -63,5 +64,8 @@ Viewed at 1440, 820, 375 and 320 px wide in Italian and English: no sideways
 scrolling, no console errors, every internal link and image loads, one `h1`
 per page, every image has alt text. Form: empty fields, a bad email and the
 missing consent are all reported and the first wrong field gets focus;
-service links pick the service in the form. Not tested: a real form
+service links pick the service in the form. Animations: entrances play
+once and then stay still, no layout shift (CLS 0), and they are all switched
+off for visitors who ask their device for less motion (checked in the code,
+not with the setting turned on). Not tested: a real form
 submission (no form service yet), real phones, screen readers.

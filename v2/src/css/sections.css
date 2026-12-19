@@ -113,8 +113,17 @@ main {
 }
 
 .company-points li {
+  position: relative;
   padding-top: var(--space-4);
-  border-top: 3px solid var(--color-brand);
+}
+
+/* Drawn as an element rather than a border, so it can draw in (motion.css). */
+.company-points li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-brand);
 }
 
 .company-points p {
@@ -167,7 +176,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 900ms var(--ease-out);
+  transition: transform var(--duration-image) var(--ease-out);
 }
 
 .sector::after {
@@ -230,17 +239,27 @@ main {
 .step {
   position: relative;
   padding-top: var(--space-6);
-  border-top: 2px solid var(--color-grey-200);
 }
 
-/* Blue segment over the line, like a progress bar through the steps. */
+/* Grey rule above each step, with a short blue segment over it, like a
+   progress bar through the steps. Elements, not borders, so they can draw. */
+.step::after,
 .step::before {
   content: "";
   position: absolute;
-  top: -2px;
+  top: 0;
   left: 0;
-  width: 40px;
   height: 2px;
+}
+
+.step::after {
+  right: 0;
+  background: var(--color-grey-200);
+}
+
+.step::before {
+  z-index: 1;
+  width: 40px;
   background: var(--color-brand);
 }
 
@@ -278,8 +297,16 @@ main {
 }
 
 .reason {
+  position: relative;
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-grey-200);
+}
+
+.reason::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-grey-200);
 }
 
 .reason p {

@@ -71,15 +71,21 @@
   --ratio-card: 4 / 3;
   --ratio-wide: 16 / 10;
 
-  /* Motion: short and calm. Turned off for people who ask for less motion. */
-  --duration-fast: 160ms;
-  --duration-reveal: 600ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Motion: slow to settle, never bouncy. Every animation uses one of
+     these, and all of them stop for people who ask for less motion. */
+  --duration-fast: 200ms;     /* Hover and focus feedback. */
+  --duration-reveal: 1000ms;  /* Content fading in as it reaches the screen. */
+  --duration-image: 1600ms;   /* Photos settling into place. */
+  --reveal-step: 90ms;        /* Delay between items of one group. */
+  --reveal-distance: 28px;    /* How far content rises as it appears. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* Fast start, long soft landing. */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
     --duration-reveal: 0ms;
+    --duration-image: 0ms;
   }
 }

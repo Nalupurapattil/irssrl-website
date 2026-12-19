@@ -163,20 +163,3 @@ a {
   font-size: var(--text-sm);
   opacity: 0.75;
 }
-
-/* Gentle fade-up as sections enter the screen. Only applied when the
-   script runs and motion is allowed, so content is never hidden otherwise. */
-@media (prefers-reduced-motion: no-preference) {
-  .has-reveal [data-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity var(--duration-reveal) var(--ease-out),
-      transform var(--duration-reveal) var(--ease-out);
-  }
-
-  .has-reveal [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-  }
-}

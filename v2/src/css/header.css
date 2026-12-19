@@ -79,6 +79,20 @@
   color: var(--color-brand);
 }
 
+/* Underline that slides in from the left on wide screens. */
+@media (min-width: 1101px) {
+  .nav-links a {
+    background: linear-gradient(currentColor, currentColor) no-repeat left calc(100% - 4px) / 0 2px;
+    background-origin: content-box;
+    transition: background-size 400ms var(--ease-out), color var(--duration-fast);
+  }
+
+  .nav-links a:hover,
+  .nav-links a[aria-current="true"] {
+    background-size: 100% 2px;
+  }
+}
+
 .nav-extra {
   display: flex;
   align-items: center;

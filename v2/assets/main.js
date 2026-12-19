@@ -12,6 +12,12 @@ const HEADER_LINE_OFFSET = 8;
 /** Part of a section that must be on screen before it fades in. */
 const REVEAL_THRESHOLD = 0.12;
 
+/** Time after which every entrance animation has finished, in ms. */
+const REVEAL_SETTLE_TIME = 2400;
+
+/** After this many items in one group the delay starts again, so none waits long. */
+const MAX_STAGGERED_ITEMS = 4;
+
 /** A message sent sooner than this after the page opened is treated as spam, in ms. */
 const MINIMUM_FILL_TIME = 3000;
 
@@ -63,18 +69,37 @@ function initMenu() {
   });
 }
 
-/** Fades sections in once as they reach the screen, unless less motion is asked for. */
+/**
+ * Fades sections in once as they reach the screen.
+ *
+ * The page head sets "has-reveal" only when motion is allowed, so items
+ * start hidden without a visible flash. Items in the same list get a
+ * growing --reveal-index, so a row of cards appears one after another.
+ */
 function initReveal() {
+  const root = document.documentElement;
   const items = document.querySelectorAll("[data-reveal]");
-  if (!items.length || prefersReducedMotion || !("IntersectionObserver" in window)) return;
+  if (!root.classList.contains("has-reveal")) return;
+  if (!items.length || prefersReducedMotion || !("IntersectionObserver" in window)) {
+    root.classList.remove("has-reveal");
+    return;
+  }
 
-  document.documentElement.classList.add("has-reveal");
+  for (const item of items) {
+    const siblings = [...item.parentElement.children].filter((child) => child.hasAttribute("data-reveal"));
+    const index = siblings.indexOf(item);
+    if (index > 0) item.style.setProperty("--reveal-index", String(index % MAX_STAGGERED_ITEMS));
+  }
+  root.classList.add("has-reveal-ready");
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
+        // Once settled, drop the delay so later hover effects respond at once.
+        setTimeout(() => entry.target.style.removeProperty("--reveal-index"), REVEAL_SETTLE_TIME);
       }
     },
     { threshold: REVEAL_THRESHOLD },

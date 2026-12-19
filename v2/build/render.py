@@ -123,6 +123,16 @@ def page(t, root, paths, title, description, body, page_type="home"):
   <link rel="icon" type="image/png" href="{root}assets/img/favicon.png">
   <link rel="preload" href="{root}assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/site.css">
+  <script>
+    /* Hides content that will fade in, before the first paint, so it does not
+       flash. If main.js has not taken over after 3 s, the content is shown. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {{
+      document.documentElement.classList.add("has-reveal");
+      setTimeout(() => {{
+        if (!document.documentElement.classList.contains("has-reveal-ready")) document.documentElement.classList.remove("has-reveal");
+      }}, 3000);
+    }}
+  </script>
   <script type="module" src="{root}assets/main.js"></script>
 {structured_data}</head>
 <body class="page-{page_type}">

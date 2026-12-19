@@ -1,0 +1,219 @@
+/*
+ * All entrance animations, in one place.
+ *
+ * Rules: content only rises a little and fades in, photos settle from a
+ * slight zoom, lines draw from left to right. Nothing loops, nothing moves
+ * on its own after it has appeared, and nothing waits for the animation
+ * before it can be read or clicked. Everything here sits inside
+ * "no-preference", so people who ask for less motion get a still page.
+ */
+
+/* Page changes (language switch, privacy page) fade instead of flashing,
+   in browsers that support cross-page transitions. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  /* ------------------------------------------------ Hero, on page load */
+
+  /* Pure CSS, so the first screen animates even before the script runs. */
+  .hero-media img {
+    animation: settle-image 2400ms var(--ease-out) both;
+  }
+
+  .hero-content > * {
+    animation: rise-in var(--duration-reveal) var(--ease-out) both;
+  }
+
+  .hero-content > :nth-child(1) { animation-delay: 200ms; }
+  .hero-content > :nth-child(2) { animation-delay: 320ms; }
+  .hero-content > :nth-child(3) { animation-delay: 460ms; }
+  .hero-content > :nth-child(4) { animation-delay: 600ms; }
+
+  /* The short bar before the hero label draws in. */
+  .hero .eyebrow::before {
+    animation: draw-line 900ms var(--ease-out) 500ms both;
+    transform-origin: left;
+  }
+
+  .site-header {
+    animation: fade-in 800ms var(--ease-out) both;
+  }
+
+  /* ------------------------------------ Sections, as they reach the screen */
+
+  /* has-reveal is set in the page head only when motion is allowed and the
+     browser can tell when items reach the screen; see render.py. */
+  .has-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+  }
+
+  /* A delay only applies from the state being entered, so it sits on
+     .is-visible. Items of one group follow each other (--reveal-index is
+     set by the script and removed once they have settled, so hovers later
+     react at once). */
+  .has-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step));
+  }
+
+  .has-reveal .card[data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out),
+      box-shadow 500ms var(--ease-out);
+  }
+
+  /* Card photos settle from a slight zoom while the card rises. */
+  .has-reveal .card[data-reveal] .card-media img {
+    transform: scale(1.08);
+  }
+
+  .has-reveal .card[data-reveal].is-visible .card-media img {
+    transform: none;
+  }
+
+  .has-reveal .card[data-reveal].is-visible:hover .card-media img {
+    transform: scale(1.03);
+  }
+
+  /* Large photos open like a curtain from the bottom up. */
+  .has-reveal .company-media[data-reveal],
+  .has-reveal .sector[data-reveal] {
+    transform: none;
+    clip-path: inset(18% 0 0 0);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      clip-path var(--duration-image) var(--ease-out);
+  }
+
+  .has-reveal .company-media[data-reveal].is-visible,
+  .has-reveal .sector[data-reveal].is-visible {
+    clip-path: inset(0);
+  }
+
+  .has-reveal .company-media[data-reveal] img,
+  .has-reveal .sector[data-reveal] .sector-image {
+    transform: scale(1.1);
+  }
+
+  .has-reveal .company-media[data-reveal].is-visible img,
+  .has-reveal .sector[data-reveal].is-visible .sector-image {
+    transform: none;
+  }
+
+  .has-reveal .sector[data-reveal].is-visible:hover .sector-image {
+    transform: scale(1.04);
+  }
+
+  /* Tile text follows its photo a moment later. */
+  .has-reveal .sector[data-reveal] .sector-text {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+  }
+
+  .has-reveal .sector[data-reveal].is-visible .sector-text {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 300ms);
+  }
+
+  /* Ruled lines (method steps, company points, reasons) draw from the left. */
+  .has-reveal .step[data-reveal]::after,
+  .has-reveal .step[data-reveal]::before,
+  .has-reveal .company-points li::before,
+  .has-reveal .reason[data-reveal]::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1200ms var(--ease-out);
+  }
+
+  .has-reveal .step[data-reveal].is-visible::after,
+  .has-reveal .step[data-reveal].is-visible::before,
+  .has-reveal [data-reveal].is-visible .company-points li::before,
+  .has-reveal .reason[data-reveal].is-visible::before {
+    transform: none;
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 200ms);
+  }
+
+  /* The blue segment follows once the grey rule is drawn. */
+  .has-reveal .step[data-reveal].is-visible::before {
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 650ms);
+  }
+
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(2)::before { transition-delay: 350ms; }
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(3)::before { transition-delay: 500ms; }
+
+  /* ------------------------------------------------------ Hover details */
+
+  .button {
+    transition:
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast),
+      transform var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgb(21 67 174 / 28%);
+  }
+
+  .button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .card {
+    transition:
+      box-shadow 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+  }
+
+  .card:hover {
+    box-shadow: 0 2px 4px rgb(22 24 27 / 6%), 0 20px 40px rgb(22 24 27 / 10%);
+  }
+}
+
+/* Keyframes are only used inside the block above. */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle-image {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+}

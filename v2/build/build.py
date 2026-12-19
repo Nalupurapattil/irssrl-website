@@ -32,6 +32,7 @@ STYLE_ORDER = [
     "sections.css",
     "contact.css",
     "footer.css",
+    "motion.css",
     "legal.css",
 ]
 
