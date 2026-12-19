@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://nalupurapattil.github.io/irssrl-website/v2/sitemap.xml

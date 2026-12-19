@@ -1,0 +1,27 @@
+/* Privacy and cookie pages: one readable column of text. */
+
+.legal {
+  max-width: calc(760px + 2 * var(--container-padding));
+  padding-block: var(--space-8) var(--section-padding);
+}
+
+.legal h1 {
+  font-size: var(--text-2xl);
+}
+
+.legal h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-xl);
+}
+
+.legal p {
+  margin-top: var(--space-4);
+  color: #3b3e43;
+}
+
+.legal-note {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-brand);
+  background: var(--color-grey-100);
+}

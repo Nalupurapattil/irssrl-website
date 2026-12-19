@@ -1,0 +1,254 @@
+/*
+ * Fixed white header. Wide screens show every link; narrower screens show
+ * the logo, a short quote button and a menu button that opens a panel.
+ */
+
+/* Width at which the full navigation fits on one line. */
+/* (Media queries cannot use variables, so 1100px is repeated below.) */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-height);
+  background: var(--color-white);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+/* Set by the script once the page scrolls, to separate header and content. */
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-grey-200);
+  box-shadow: 0 2px 12px rgb(22 24 27 / 6%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand img:first-child {
+  width: auto;
+  height: 34px;
+}
+
+.brand img:last-child {
+  width: auto;
+  height: 20px;
+}
+
+.main-nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="true"] {
+  color: var(--color-brand);
+}
+
+.nav-extra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.language {
+  display: flex;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.language > * {
+  padding: var(--space-2);
+}
+
+.language-current {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.language a {
+  color: var(--color-grey-500);
+  text-decoration: none;
+}
+
+.language a:hover {
+  color: var(--color-brand);
+}
+
+.header-quote,
+.menu-button {
+  display: none;
+}
+
+.menu-button {
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Three lines that turn into a cross when the menu is open. */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--duration-fast);
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before {
+  top: -6px;
+}
+
+.menu-icon::after {
+  top: 6px;
+}
+
+.menu-button[aria-expanded="true"] .menu-icon {
+  background: transparent;
+}
+
+.menu-button[aria-expanded="true"] .menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  .header-inner {
+    gap: var(--space-3);
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .header-quote,
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .header-quote {
+    min-height: 44px;
+    padding-inline: var(--space-4);
+  }
+
+  /* The navigation becomes a panel below the header. Without the script
+     it stays open, so every link is still reachable. */
+  .main-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-4) var(--container-padding) var(--space-6);
+    background: var(--color-white);
+    border-top: 1px solid var(--color-grey-200);
+    box-shadow: 0 16px 32px rgb(22 24 27 / 12%);
+  }
+
+  .has-menu .main-nav:not(.is-open) {
+    display: none;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .nav-links a {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-grey-200);
+    font-size: var(--text-lg);
+  }
+
+  .nav-extra {
+    justify-content: space-between;
+    padding-top: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  /* The icon alone is enough; the word stays for screen readers. */
+  [data-menu-label] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .menu-button {
+    width: 44px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand img:last-child {
+    display: none; /* The mark alone stays recognisable on the smallest phones. */
+  }
+}

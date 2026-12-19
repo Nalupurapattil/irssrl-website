@@ -1,0 +1,79 @@
+/* Footer on light grey, so the blue logo keeps its true colour. */
+
+.site-footer {
+  padding-block: var(--space-8) var(--space-5);
+  background: var(--color-grey-100);
+  font-size: var(--text-sm);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.footer-logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: var(--space-4);
+}
+
+.footer-about p {
+  max-width: 34ch;
+  color: var(--color-grey-500);
+}
+
+.footer-title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey-500);
+}
+
+.footer-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-list a {
+  text-decoration: none;
+}
+
+.footer-list a:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+.footer-details dt {
+  font-weight: var(--weight-bold);
+}
+
+.footer-details dd {
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-grey-200);
+  color: var(--color-grey-500);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

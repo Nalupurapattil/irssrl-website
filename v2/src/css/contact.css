@@ -1,0 +1,206 @@
+/* Contact section: company details, map on request and the quote form. */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.contact-details > div {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-asphalt-line);
+}
+
+.contact-details dt {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-grey-300-on-dark);
+}
+
+.contact-details dd {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  text-decoration: underline;
+}
+
+.map {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 220px;
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-asphalt-line);
+  border-radius: var(--radius-md);
+  background: var(--color-asphalt);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-grey-300-on-dark);
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+}
+
+.map.is-loaded {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The form sits on a white panel, so fields look like ordinary fields. */
+.quote-form {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.form-title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-xl);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.optional {
+  font-weight: var(--weight-regular);
+  color: var(--color-grey-500);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3);
+  border: 1px solid #8a8d92; /* 3.4:1 against white, visible as a field edge. */
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font: inherit;
+  color: var(--color-text);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 0;
+  border-color: var(--color-brand);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: inset 4px 0 0 var(--color-error);
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-error);
+}
+
+.field-check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.field-check input {
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--color-brand);
+}
+
+.field-check label {
+  font-weight: var(--weight-regular);
+}
+
+.field-check .field-error {
+  grid-column: 2;
+}
+
+/* Spam trap: kept off screen instead of display:none, which some robots skip. */
+.field-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  min-height: 1.6em;
+  margin-block: var(--space-4);
+  font-weight: var(--weight-bold);
+}
+
+.form-status.is-error {
+  color: var(--color-error);
+}
+
+.form-status.is-success {
+  color: #1d6b38;
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid,
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-form .button {
+    width: 100%;
+  }
+}

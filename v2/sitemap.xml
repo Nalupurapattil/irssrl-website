@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/"/>
+  </url>
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/"/>
+  </url>
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/cookie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/cookie/"/>
+  </url>
+  <url>
+    <loc>https://nalupurapattil.github.io/irssrl-website/v2/en/cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nalupurapattil.github.io/irssrl-website/v2/cookie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nalupurapattil.github.io/irssrl-website/v2/en/cookie/"/>
+  </url>
+</urlset>

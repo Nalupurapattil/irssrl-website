@@ -1,0 +1,85 @@
+/*
+ * Design tokens: the only place colours, type sizes, spacing, radii,
+ * widths and motion are defined. Every other style sheet uses these
+ * variables, so the whole site changes together.
+ */
+
+@font-face {
+  font-family: Overpass;
+  src: url(fonts/overpass.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  /* Colours: charcoal and asphalt for strong sections, white and light
+     grey for content, and the logo blue as the single accent. */
+  --color-charcoal: #16181b;
+  --color-asphalt: #24272b;
+  --color-asphalt-line: #3a3e44;
+  --color-grey-100: #f3f3f1;
+  --color-grey-200: #e4e4e0;
+  --color-grey-500: #6b6e73;  /* Secondary text on white: 5.2:1 contrast. */
+  --color-grey-300-on-dark: #b4b7bc; /* Secondary text on charcoal: 9:1. */
+  --color-white: #fff;
+  --color-text: #16181b;
+  --color-brand: #1543ae;      /* Exact blue of the logo. */
+  --color-brand-dark: #0f3287; /* Pointed-at and pressed buttons. */
+  --color-brand-on-dark: #7ea3ff; /* Same blue, readable on charcoal. */
+  --color-error: #b3261e;
+  --color-error-on-dark: #ff9b8f;
+  --color-success-on-dark: #8fd9a8;
+
+  /* Type: one family (Overpass) in three weights. Sizes grow smoothly
+     between phone and large desktop with clamp(). */
+  --font-family: Overpass, "Helvetica Neue", Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
+  --leading-tight: 1.08;
+  --leading-body: 1.6;
+
+  /* Spacing: a 4px base, named by use. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --section-padding: clamp(72px, 6vw + 40px, 136px);
+
+  /* Layout widths. */
+  --container-width: 1240px;
+  --container-padding: clamp(20px, 4vw, 40px);
+  --text-width: 62ch;
+  --header-height: 72px;
+
+  /* Shapes: small radii keep the look precise and industrial. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-card: 0 1px 2px rgb(22 24 27 / 6%), 0 8px 24px rgb(22 24 27 / 6%);
+
+  /* Images keep one of two ratios across the site. */
+  --ratio-card: 4 / 3;
+  --ratio-wide: 16 / 10;
+
+  /* Motion: short and calm. Turned off for people who ask for less motion. */
+  --duration-fast: 160ms;
+  --duration-reveal: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-reveal: 0ms;
+  }
+}

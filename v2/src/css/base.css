@@ -1,0 +1,182 @@
+/* Reset, page defaults, containers and shared text styles. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Keeps section titles clear of the fixed header after a link jump. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[role="list"],
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-heavy);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.section-dark :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--color-white);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-weight: var(--weight-bold);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Small uppercase label above section titles. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* A short bar, like a road marking, before each label. */
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  background: currentColor;
+}
+
+.section-dark .eyebrow {
+  color: var(--color-brand-on-dark);
+}
+
+.section-title {
+  max-width: 22ch;
+  font-size: var(--text-2xl);
+}
+
+.section-intro {
+  max-width: var(--text-width);
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  color: var(--color-grey-500);
+}
+
+.section-dark .section-intro {
+  color: var(--color-grey-300-on-dark);
+}
+
+/* Marks company details that have not been received yet. */
+.pending {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px dashed currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  opacity: 0.75;
+}
+
+/* Gentle fade-up as sections enter the screen. Only applied when the
+   script runs and motion is allowed, so content is never hidden otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+  }
+
+  .has-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
