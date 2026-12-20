@@ -7,7 +7,7 @@ proposal and must be confirmed by IRS Srl management before launch; no
 figures, certifications or client names are stated anywhere.
 
 Image names refer to files in assets/img without the width suffix,
-e.g. "service-milling" means service-milling-640.webp and -900.webp.
+e.g. "service-milling" means service-milling-480.webp and -800.webp.
 """
 
 # Projects for the "Lavori realizzati" section. Empty until IRS Srl sends
@@ -15,12 +15,15 @@ e.g. "service-milling" means service-milling-640.webp and -900.webp.
 # Each entry needs every key below; "year" may be None.
 # {
 #     "image": "project-via-roma",          # file prefix in assets/img
-#     "image_widths": (640, 1200),
+#     "image_widths": (480, 800),
 #     "year": 2025,
 #     "it": {"name": ..., "location": ..., "type": ..., "text": ..., "alt": ...},
 #     "en": {"name": ..., "location": ..., "type": ..., "text": ..., "alt": ...},
 # }
 PROJECTS = []
+
+# Widths, in pixels, of each service photo file (service-…-480.webp and -800.webp).
+SERVICE_WIDTHS = (480, 800)
 
 # Section ids are shared by both languages so links stay the same.
 SECTION_IDS = {
@@ -118,7 +121,7 @@ TEXT = {
                 {
                     "key": "costruzione",
                     "image": "service-road-construction",
-                    "widths": (640, 1200),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Costruzione stradale",
                     "text": "Nuove strade e allargamenti: scavi, sottofondo, strati di base e pavimentazione.",
                     "alt": "Strada asfaltata che attraversa la campagna",
@@ -126,7 +129,7 @@ TEXT = {
                 {
                     "key": "conglomerato",
                     "image": "service-asphalt-paving",
-                    "widths": (640, 1200),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Pavimentazioni in conglomerato bituminoso",
                     "text": "Stesa e compattazione di strati di collegamento e di usura a regola d'arte.",
                     "alt": "Mezzo che spruzza emulsione bituminosa su una carreggiata",
@@ -134,7 +137,7 @@ TEXT = {
                 {
                     "key": "manutenzione",
                     "image": "service-maintenance",
-                    "widths": (640, 900),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Manutenzione stradale",
                     "text": "Ripristino di buche, fessure e cedimenti e rifacimento del manto d'usura.",
                     "alt": "Primo piano di un manto d'asfalto liscio",
@@ -142,7 +145,7 @@ TEXT = {
                 {
                     "key": "fresatura",
                     "image": "service-milling",
-                    "widths": (640, 900),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Fresatura",
                     "text": "Rimozione controllata degli strati danneggiati, alla profondità richiesta dal progetto.",
                     "alt": "Primo piano di conglomerato bituminoso",
@@ -150,7 +153,7 @@ TEXT = {
                 {
                     "key": "sottofondi",
                     "image": "service-subgrade",
-                    "widths": (640, 900),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Stabilizzazione e consolidamento dei sottofondi",
                     "text": "Preparazione e compattazione del terreno, perché la strada regga i carichi senza cedere.",
                     "alt": "Primo piano di misto granulare per sottofondi",
@@ -158,7 +161,7 @@ TEXT = {
                 {
                     "key": "rigenerazione",
                     "image": "service-recycling",
-                    "widths": (640, 900),
+                    "widths": SERVICE_WIDTHS,
                     "name": "Rigenerazione delle pavimentazioni",
                     "text": "Recupero del materiale fresato nella nuova pavimentazione, dove il progetto lo consente.",
                     "alt": "Primo piano di pietrisco frantumato",

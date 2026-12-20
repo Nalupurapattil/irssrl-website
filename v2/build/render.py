@@ -16,12 +16,18 @@ from content import PROJECTS, SECTION_IDS, SERVICE_KEYS
 
 IMAGE_FOLDER = Path(__file__).resolve().parent.parent / "assets" / "img"
 
-# Width descriptors for <img sizes>: how wide each kind of image is drawn.
-SIZES_CARD = "(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw"
-SIZES_SECTOR = "(min-width: 1100px) 50vw, 92vw"
-SIZES_HALF = "(min-width: 900px) 45vw, 92vw"
-SECTOR_WIDTHS = (800, 1400)
-COMPANY_WIDTHS = (800, 1200)
+# How wide each kind of image is drawn, for <img sizes>. These must match the
+# layout: the browser uses them to pick the smallest file that looks sharp,
+# so an overestimate makes visitors download far bigger photos than needed.
+SIZES_CARD = "(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw"
+SIZES_SECTOR = "(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw"
+SIZES_HALF = "(min-width: 1100px) 680px, (min-width: 860px) 55vw, 92vw"
+
+# Widths, in pixels, of the files available for each photo.
+SECTOR_WIDTHS = (600, 1000)
+COMPANY_WIDTHS = (600, 1000)
+HERO_WIDTHS = (960, 1600, 2400)
+HERO_TALL_WIDTHS = (640, 1000)
 
 
 def esc(text):
@@ -297,13 +303,14 @@ def section_heading(title, intro=None, heading_id=None):
 def hero(t, root):
     """First screen: what IRS does, with one main and one secondary action."""
     h = t["hero"]
-    wide_width, wide_height = image_size(IMAGE_FOLDER / "hero-roller-2600.webp")
-    tall_width, tall_height = image_size(IMAGE_FOLDER / "hero-roller-mobile.webp")
+    wide_width, wide_height = image_size(IMAGE_FOLDER / f"hero-roller-{HERO_WIDTHS[-1]}.webp")
+    tall_width, tall_height = image_size(IMAGE_FOLDER / f"hero-roller-tall-{HERO_TALL_WIDTHS[-1]}.webp")
+    wide_srcset = ", ".join(f"{root}assets/img/hero-roller-{w}.webp {w}w" for w in HERO_WIDTHS)
+    tall_srcset = ", ".join(f"{root}assets/img/hero-roller-tall-{w}.webp {w}w" for w in HERO_TALL_WIDTHS)
     return f"""    <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-media">
-        <source media="(max-width: 700px)" srcset="{root}assets/img/hero-roller-mobile.webp" width="{tall_width}" height="{tall_height}">
-        <img src="{root}assets/img/hero-roller-1600.webp"
-          srcset="{root}assets/img/hero-roller-1600.webp 1600w, {root}assets/img/hero-roller-2600.webp 2600w, {root}assets/img/hero-roller-3840.webp 3840w"
+        <source media="(max-width: 700px)" srcset="{tall_srcset}" sizes="100vw" width="{tall_width}" height="{tall_height}">
+        <img src="{root}assets/img/hero-roller-{HERO_WIDTHS[1]}.webp" srcset="{wide_srcset}"
           sizes="100vw" width="{wide_width}" height="{wide_height}" alt="{esc(h['image_alt'])}" fetchpriority="high">
       </picture>
       <div class="container hero-content">
