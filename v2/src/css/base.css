@@ -77,6 +77,7 @@ a {
 }
 
 .section-dark :focus-visible,
+.section-brand :focus-visible,
 .hero :focus-visible {
   outline-color: var(--color-white);
 }
@@ -113,45 +114,42 @@ a {
   white-space: nowrap;
 }
 
-/* Small uppercase label above section titles. */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-brand);
+/* Section title and its introduction: stacked on phones, side by side on
+   wide screens, with the introduction aligned to the title's last line. */
+.section-head {
+  display: grid;
+  gap: var(--space-4) var(--space-8);
+  align-items: end;
+  margin-bottom: var(--space-8);
 }
 
-/* A short bar, like a road marking, before each label. */
-.eyebrow::before {
-  content: "";
-  width: 24px;
-  height: 3px;
-  background: currentColor;
-}
-
-.section-dark .eyebrow {
-  color: var(--color-brand-on-dark);
+@media (min-width: 900px) {
+  .section-head:has(.section-intro) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
 }
 
 .section-title {
-  max-width: 22ch;
+  max-width: 18ch;
   font-size: var(--text-2xl);
 }
 
 .section-intro {
-  max-width: var(--text-width);
-  margin-top: var(--space-4);
+  max-width: 48ch;
   font-size: var(--text-lg);
   color: var(--color-grey-500);
 }
 
 .section-dark .section-intro {
   color: var(--color-grey-300-on-dark);
+}
+
+/* A large opening sentence, used where a section starts with a statement. */
+.statement {
+  max-width: 24ch;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
 }
 
 /* Marks company details that have not been received yet. */

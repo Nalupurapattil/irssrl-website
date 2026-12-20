@@ -91,7 +91,6 @@ TEXT = {
             "image_alt": "Rullo compattatore al lavoro su un manto di asfalto appena steso",
         },
         "company": {
-            "label": "Azienda",
             "title": "Un'impresa di costruzioni stradali, dal progetto alla consegna",
             "paragraphs": [
                 (
@@ -112,7 +111,6 @@ TEXT = {
             "image_alt": "Rullo compattatore giallo in cantiere",
         },
         "services": {
-            "label": "Servizi",
             "title": "Cosa realizziamo",
             "intro": "Lavori stradali completi, dalla preparazione del terreno alla pavimentazione finita.",
             "link": "Richiedi informazioni",
@@ -168,7 +166,6 @@ TEXT = {
             ],
         },
         "sectors": {
-            "label": "Settori di intervento",
             "title": "Dove lavoriamo",
             "intro": "Ogni superficie ha carichi, tempi e vincoli diversi. Li valutiamo prima di proporre una soluzione.",
             "items": [
@@ -205,7 +202,6 @@ TEXT = {
             ],
         },
         "projects": {
-            "label": "Lavori realizzati",
             "title": "I nostri cantieri",
             "empty_title": "Le schede dei lavori sono in preparazione",
             "empty_text": (
@@ -217,7 +213,6 @@ TEXT = {
             "year_label": "Anno",
         },
         "process": {
-            "label": "Metodo",
             "title": "Come lavoriamo",
             "steps": [
                 ("Analisi e sopralluogo", "Verifichiamo sul posto lo stato della superficie, i carichi previsti e i vincoli."),
@@ -228,7 +223,6 @@ TEXT = {
             ],
         },
         "why": {
-            "label": "Perché IRS",
             "title": "Un partner affidabile per il vostro cantiere",
             "items": [
                 ("Competenza tecnica", "Conosciamo materiali e lavorazioni e scegliamo la soluzione adatta a ogni superficie."),
@@ -238,7 +232,6 @@ TEXT = {
             ],
         },
         "contact": {
-            "label": "Contatti",
             "title": "Parliamo del vostro progetto",
             "intro": "Descriveteci il lavoro: vi rispondiamo con le informazioni per un sopralluogo o un preventivo.",
             "phone": "Telefono",
@@ -359,7 +352,6 @@ TEXT = {
             "image_alt": "Road roller at work on freshly laid asphalt",
         },
         "company": {
-            "label": "Company",
             "title": "A road construction company, from planning to handover",
             "paragraphs": [
                 "IRS Srl builds and maintains road surfaces for public bodies, businesses and private clients.",
@@ -376,7 +368,6 @@ TEXT = {
             "image_alt": "Yellow road roller on a work site",
         },
         "services": {
-            "label": "Services",
             "title": "What we do",
             "intro": "Complete road works, from preparing the ground to the finished surface.",
             "link": "Ask about this",
@@ -390,7 +381,6 @@ TEXT = {
             ],
         },
         "sectors": {
-            "label": "Sectors",
             "title": "Where we work",
             "intro": "Every surface has different loads, schedules and limits. We assess them before proposing a solution.",
             "items": [
@@ -402,7 +392,6 @@ TEXT = {
             ],
         },
         "projects": {
-            "label": "Projects",
             "title": "Our work",
             "empty_title": "Project case studies are being prepared",
             "empty_text": (
@@ -413,7 +402,6 @@ TEXT = {
             "year_label": "Year",
         },
         "process": {
-            "label": "Approach",
             "title": "How we work",
             "steps": [
                 ("Survey and site visit", "We check the surface, expected loads and constraints on site."),
@@ -424,7 +412,6 @@ TEXT = {
             ],
         },
         "why": {
-            "label": "Why IRS",
             "title": "A reliable partner for your project",
             "items": [
                 ("Technical knowledge", "We know the materials and methods, and choose the right one for each surface."),
@@ -434,7 +421,6 @@ TEXT = {
             ],
         },
         "contact": {
-            "label": "Contact",
             "title": "Tell us about your project",
             "intro": "Describe the work and we will reply with what is needed for a site visit or a quote.",
             "phone": "Phone",

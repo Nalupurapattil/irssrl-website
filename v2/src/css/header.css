@@ -84,7 +84,7 @@
   .nav-links a {
     background: linear-gradient(currentColor, currentColor) no-repeat left calc(100% - 4px) / 0 2px;
     background-origin: content-box;
-    transition: background-size 400ms var(--ease-out), color var(--duration-fast);
+    transition: background-size 250ms var(--ease-out), color var(--duration-fast);
   }
 
   .nav-links a:hover,
@@ -223,8 +223,11 @@
     box-shadow: 0 16px 32px rgb(22 24 27 / 12%);
   }
 
+  /* Hidden with visibility rather than display, so motion.css can animate it. */
   .has-menu .main-nav:not(.is-open) {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .nav-links {

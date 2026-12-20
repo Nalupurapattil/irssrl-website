@@ -16,7 +16,6 @@
      grey for content, and the logo blue as the single accent. */
   --color-charcoal: #16181b;
   --color-asphalt: #24272b;
-  --color-asphalt-line: #3a3e44;
   --color-grey-100: #f3f3f1;
   --color-grey-200: #e4e4e0;
   --color-grey-500: #6b6e73;  /* Secondary text on white: 5.2:1 contrast. */
@@ -41,8 +40,9 @@
   --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
   --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
   --text-2xl: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --text-3xl: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
   --text-hero: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
-  --leading-tight: 1.08;
+  --leading-tight: 1.05;
   --leading-body: 1.6;
 
   /* Spacing: a 4px base, named by use. */
@@ -65,25 +65,27 @@
   /* Shapes: small radii keep the look precise and industrial. */
   --radius-sm: 2px;
   --radius-md: 4px;
-  --shadow-card: 0 1px 2px rgb(22 24 27 / 6%), 0 8px 24px rgb(22 24 27 / 6%);
 
   /* Images keep one of two ratios across the site. */
   --ratio-card: 4 / 3;
   --ratio-wide: 16 / 10;
 
-  /* Motion: slow to settle, never bouncy. Every animation uses one of
-     these, and all of them stop for people who ask for less motion. */
-  --duration-fast: 200ms;     /* Hover and focus feedback. */
-  --duration-reveal: 1000ms;  /* Content fading in as it reaches the screen. */
-  --duration-image: 1600ms;   /* Photos settling into place. */
-  --reveal-step: 90ms;        /* Delay between items of one group. */
-  --reveal-distance: 28px;    /* How far content rises as it appears. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* Fast start, long soft landing. */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Motion, following Emil Kowalski's published principles: a strong
+     ease-out for anything entering, short times for anything the visitor
+     triggers, small distances, nothing from zero. */
+  --duration-press: 120ms;    /* Button press feedback. */
+  --duration-fast: 180ms;     /* Hover, focus, menu opening. */
+  --duration-reveal: 700ms;   /* Content rising in as it reaches the screen. */
+  --duration-image: 1100ms;   /* Photos settling into place. */
+  --reveal-step: 60ms;        /* Delay between items of one group. */
+  --reveal-distance: 12px;    /* How far content rises as it appears. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);    /* Strong ease-out: quick start, soft landing. */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* For things moving on screen. */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --duration-press: 0ms;
     --duration-fast: 0ms;
     --duration-reveal: 0ms;
     --duration-image: 0ms;
