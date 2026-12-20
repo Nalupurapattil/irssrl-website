@@ -24,20 +24,12 @@
   <link rel="preload" href="../assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script>
-    /* Runs before the first paint, so nothing flashes and then disappears:
-       - has-menu keeps the small-screen menu closed from the start;
-       - has-reveal hides content that will fade in (only if motion is allowed).
-       If main.js has not taken over after 3 s, both are undone, so the page
-       stays fully usable even if the script fails to load. */
-    {
-      const root = document.documentElement;
-      root.classList.add("has-menu");
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-        root.classList.add("has-reveal");
-      }
+    /* Hides content that will fade in, before the first paint, so it does not
+       flash. If main.js has not taken over after 3 s, the content is shown. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-reveal");
       setTimeout(() => {
-        if (!root.classList.contains("has-reveal-ready")) root.classList.remove("has-reveal");
-        if (!root.classList.contains("has-menu-ready")) root.classList.remove("has-menu");
+        if (!document.documentElement.classList.contains("has-reveal-ready")) document.documentElement.classList.remove("has-reveal");
       }, 3000);
     }
   </script>

@@ -16,7 +16,7 @@ const REVEAL_THRESHOLD = 0.12;
 const REVEAL_SETTLE_TIME = 2400;
 
 /** After this many items in one group the delay starts again, so none waits long. */
-const MAX_STAGGERED_ITEMS = 6;
+const MAX_STAGGERED_ITEMS = 4;
 
 /** A message sent sooner than this after the page opened is treated as spam, in ms. */
 const MINIMUM_FILL_TIME = 3000;
@@ -45,9 +45,8 @@ function initMenu() {
   const label = document.querySelector("[data-menu-label]");
   if (!button || !nav) return;
 
-  // The page head already hid the panel; this confirms it can be reopened,
-  // so the head's 3-second safety net leaves it hidden.
-  document.documentElement.classList.add("has-menu", "has-menu-ready");
+  // Tells the style sheet the panel can be hidden, because it can be reopened.
+  document.documentElement.classList.add("has-menu");
 
   const setOpen = (open) => {
     nav.classList.toggle("is-open", open);

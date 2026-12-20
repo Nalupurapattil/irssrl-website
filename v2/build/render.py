@@ -16,18 +16,12 @@ from content import PROJECTS, SECTION_IDS, SERVICE_KEYS
 
 IMAGE_FOLDER = Path(__file__).resolve().parent.parent / "assets" / "img"
 
-# How wide each kind of image is drawn, for <img sizes>. These must match the
-# layout: the browser uses them to pick the smallest file that looks sharp,
-# so an overestimate makes visitors download far bigger photos than needed.
-SIZES_CARD = "(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw"
-SIZES_SECTOR = "(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw"
-SIZES_HALF = "(min-width: 1100px) 680px, (min-width: 860px) 55vw, 92vw"
-
-# Widths, in pixels, of the files available for each photo.
-SECTOR_WIDTHS = (600, 1000)
-COMPANY_WIDTHS = (600, 1000)
-HERO_WIDTHS = (960, 1600, 2400)
-HERO_TALL_WIDTHS = (640, 1000)
+# Width descriptors for <img sizes>: how wide each kind of image is drawn.
+SIZES_CARD = "(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw"
+SIZES_SECTOR = "(min-width: 1100px) 50vw, 92vw"
+SIZES_HALF = "(min-width: 900px) 45vw, 92vw"
+SECTOR_WIDTHS = (800, 1400)
+COMPANY_WIDTHS = (800, 1200)
 
 
 def esc(text):
@@ -130,20 +124,12 @@ def page(t, root, paths, title, description, body, page_type="home"):
   <link rel="preload" href="{root}assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/site.css">
   <script>
-    /* Runs before the first paint, so nothing flashes and then disappears:
-       - has-menu keeps the small-screen menu closed from the start;
-       - has-reveal hides content that will fade in (only if motion is allowed).
-       If main.js has not taken over after 3 s, both are undone, so the page
-       stays fully usable even if the script fails to load. */
-    {{
-      const root = document.documentElement;
-      root.classList.add("has-menu");
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {{
-        root.classList.add("has-reveal");
-      }}
+    /* Hides content that will fade in, before the first paint, so it does not
+       flash. If main.js has not taken over after 3 s, the content is shown. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {{
+      document.documentElement.classList.add("has-reveal");
       setTimeout(() => {{
-        if (!root.classList.contains("has-reveal-ready")) root.classList.remove("has-reveal");
-        if (!root.classList.contains("has-menu-ready")) root.classList.remove("has-menu");
+        if (!document.documentElement.classList.contains("has-reveal-ready")) document.documentElement.classList.remove("has-reveal");
       }}, 3000);
     }}
   </script>
@@ -289,32 +275,28 @@ def footer(t, root, page_type):
 # ------------------------------------------------------------- home sections
 
 
-def section_heading(title, intro=None, heading_id=None):
-    """Section title with an optional one-line introduction beside it.
-
-    Wide screens set the two side by side, like an editorial spread; there is
-    deliberately no small label above the title (see corporate-web-design).
-    """
+def section_heading(label, title, intro=None, heading_id=None):
+    """Small label, section title and optional one-line introduction."""
     id_attr = f' id="{heading_id}"' if heading_id else ""
-    intro_html = f'\n          <p class="section-intro">{esc(intro)}</p>' if intro else ""
-    return f"""          <h2 class="section-title"{id_attr}>{esc(title)}</h2>{intro_html}"""
+    intro_html = f'\n        <p class="section-intro">{esc(intro)}</p>' if intro else ""
+    return f"""        <p class="eyebrow">{esc(label)}</p>
+        <h2 class="section-title"{id_attr}>{esc(title)}</h2>{intro_html}"""
 
 
 def hero(t, root):
     """First screen: what IRS does, with one main and one secondary action."""
     h = t["hero"]
-    wide_width, wide_height = image_size(IMAGE_FOLDER / f"hero-roller-{HERO_WIDTHS[-1]}.webp")
-    tall_width, tall_height = image_size(IMAGE_FOLDER / f"hero-roller-tall-{HERO_TALL_WIDTHS[-1]}.webp")
-    wide_srcset = ", ".join(f"{root}assets/img/hero-roller-{w}.webp {w}w" for w in HERO_WIDTHS)
-    tall_srcset = ", ".join(f"{root}assets/img/hero-roller-tall-{w}.webp {w}w" for w in HERO_TALL_WIDTHS)
+    wide_width, wide_height = image_size(IMAGE_FOLDER / "hero-roller-2600.webp")
+    tall_width, tall_height = image_size(IMAGE_FOLDER / "hero-roller-mobile.webp")
     return f"""    <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-media">
-        <source media="(max-width: 700px)" srcset="{tall_srcset}" sizes="100vw" width="{tall_width}" height="{tall_height}">
-        <img src="{root}assets/img/hero-roller-{HERO_WIDTHS[1]}.webp" srcset="{wide_srcset}"
+        <source media="(max-width: 700px)" srcset="{root}assets/img/hero-roller-mobile.webp" width="{tall_width}" height="{tall_height}">
+        <img src="{root}assets/img/hero-roller-1600.webp"
+          srcset="{root}assets/img/hero-roller-1600.webp 1600w, {root}assets/img/hero-roller-2600.webp 2600w, {root}assets/img/hero-roller-3840.webp 3840w"
           sizes="100vw" width="{wide_width}" height="{wide_height}" alt="{esc(h['image_alt'])}" fetchpriority="high">
       </picture>
       <div class="container hero-content">
-        <p class="hero-label">{esc(h['label'])}</p>
+        <p class="eyebrow">{esc(h['label'])}</p>
         <h1 class="hero-title" id="hero-title">{esc(h['title'])}</h1>
         <p class="hero-text">{esc(h['text'])}</p>
         <div class="hero-actions">
@@ -326,52 +308,52 @@ def hero(t, root):
 
 
 def company(t, root):
-    """Who IRS is: a large statement, then the photo beside the details."""
+    """Who IRS is and how it works, with three short commitments."""
     c = t["company"]
-    paragraphs = "\n".join(f"            <p>{esc(p)}</p>" for p in c["paragraphs"])
+    paragraphs = "\n".join(f"          <p>{esc(p)}</p>" for p in c["paragraphs"])
     points = "\n".join(
-        f'            <div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in c["points"]
+        f'          <li><h3>{esc(name)}</h3><p>{esc(text)}</p></li>' for name, text in c["points"]
     )
     image = responsive_image(root, "company-roller", COMPANY_WIDTHS, c["image_alt"], SIZES_HALF)
     return f"""    <section class="section" id="{SECTION_IDS['company']}" aria-labelledby="company-title">
-      <div class="container">
-        <h2 class="statement" id="company-title" data-reveal>{esc(c['title'])}</h2>
-        <div class="company-grid">
-          <figure class="company-media" data-reveal>
-            {image}
-          </figure>
-          <div class="company-text" data-reveal>
-            <div class="company-body">
+      <div class="container company-grid">
+        <div class="company-text" data-reveal>
+{section_heading(c['label'], c['title'], heading_id='company-title')}
+          <div class="company-body">
 {paragraphs}
-            </div>
-            <dl class="ruled-list">
-{points}
-            </dl>
           </div>
+          <ul class="company-points">
+{points}
+          </ul>
         </div>
+        <figure class="company-media" data-reveal>
+          {image}
+        </figure>
       </div>
     </section>"""
 
 
 def services(t, root):
-    """Service tiles; each link opens the form with that service chosen."""
+    """Service cards; each link opens the form with that service chosen."""
     s = t["services"]
-    tiles = "\n".join(
-        f"""          <li class="tile" data-reveal>
-            <div class="tile-media">{responsive_image(root, item['image'], item['widths'], item['alt'], SIZES_CARD)}</div>
-            <h3 class="tile-title">{esc(item['name'])}</h3>
-            <p>{esc(item['text'])}</p>
-            <a class="text-link" href="#{SECTION_IDS['contact']}" data-service="{item['key']}">{esc(s['link'])}<span class="visually-hidden">: {esc(item['name'])}</span></a>
+    cards = "\n".join(
+        f"""          <li class="card service-card" data-reveal>
+            <div class="card-media">{responsive_image(root, item['image'], item['widths'], item['alt'], SIZES_CARD)}</div>
+            <div class="card-body">
+              <h3 class="card-title">{esc(item['name'])}</h3>
+              <p>{esc(item['text'])}</p>
+              <a class="text-link" href="#{SECTION_IDS['contact']}" data-service="{item['key']}">{esc(s['link'])}<span class="visually-hidden">: {esc(item['name'])}</span></a>
+            </div>
           </li>"""
         for item in s["items"]
     )
     return f"""    <section class="section section-light" id="{SECTION_IDS['services']}" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head" data-reveal>
-{section_heading(s['title'], s['intro'], 'services-title')}
+{section_heading(s['label'], s['title'], s['intro'], 'services-title')}
         </div>
-        <ul class="tile-grid" role="list">
-{tiles}
+        <ul class="card-grid" role="list">
+{cards}
         </ul>
       </div>
     </section>"""
@@ -393,7 +375,7 @@ def sectors(t, root):
     return f"""    <section class="section section-dark" id="{SECTION_IDS['sectors']}" aria-labelledby="sectors-title">
       <div class="container">
         <div class="section-head" data-reveal>
-{section_heading(s['title'], s['intro'], 'sectors-title')}
+{section_heading(s['label'], s['title'], s['intro'], 'sectors-title')}
         </div>
         <ul class="sector-grid" role="list">
 {tiles}
@@ -408,27 +390,27 @@ def projects(t, root):
     lang = t["lang"]
     if PROJECTS:
         cards = "\n".join(
-            f"""          <li class="tile" data-reveal>
-            <div class="tile-media">{responsive_image(root, item['image'], item['image_widths'], item[lang]['alt'], SIZES_CARD)}</div>
-            <p class="project-meta">{esc(item[lang]['type'])} · {esc(item[lang]['location'])}{f" · {esc(p['year_label'])} {item['year']}" if item['year'] else ''}</p>
-            <h3 class="tile-title">{esc(item[lang]['name'])}</h3>
-            <p>{esc(item[lang]['text'])}</p>
+            f"""          <li class="card project-card" data-reveal>
+            <div class="card-media">{responsive_image(root, item['image'], item['image_widths'], item[lang]['alt'], SIZES_CARD)}</div>
+            <div class="card-body">
+              <p class="project-meta">{esc(item[lang]['type'])} · {esc(item[lang]['location'])}{f" · {esc(p['year_label'])} {item['year']}" if item['year'] else ''}</p>
+              <h3 class="card-title">{esc(item[lang]['name'])}</h3>
+              <p>{esc(item[lang]['text'])}</p>
+            </div>
           </li>"""
             for item in PROJECTS
         )
-        content = f'        <ul class="tile-grid" role="list">\n{cards}\n        </ul>'
+        content = f'        <ul class="card-grid" role="list">\n{cards}\n        </ul>'
     else:
         content = f"""        <div class="projects-empty" data-reveal>
-          <div>
-            <h3>{esc(p['empty_title'])}</h3>
-            <p>{esc(p['empty_text'])}</p>
-          </div>
+          <h3>{esc(p['empty_title'])}</h3>
+          <p>{esc(p['empty_text'])}</p>
           <a class="button button-secondary" href="#{SECTION_IDS['contact']}">{esc(p['empty_link'])}</a>
         </div>"""
     return f"""    <section class="section" id="{SECTION_IDS['projects']}" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head" data-reveal>
-{section_heading(p['title'], heading_id='projects-title')}
+{section_heading(p['label'], p['title'], heading_id='projects-title')}
         </div>
 {content}
       </div>
@@ -436,25 +418,22 @@ def projects(t, root):
 
 
 def process(t):
-    """Five steps from site visit to handover, placed along a drawn road.
-
-    The ordered list carries the sequence for screen readers; the road with
-    its lane markings shows it visually, instead of decorative numbers.
-    """
+    """Five numbered steps from site visit to handover."""
     p = t["process"]
     steps = "\n".join(
         f"""          <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">{number:02d}</span>
             <h3>{esc(name)}</h3>
             <p>{esc(text)}</p>
           </li>"""
-        for name, text in p["steps"]
+        for number, (name, text) in enumerate(p["steps"], start=1)
     )
     return f"""    <section class="section section-light" id="{SECTION_IDS['process']}" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head" data-reveal>
-{section_heading(p['title'], heading_id='process-title')}
+{section_heading(p['label'], p['title'], heading_id='process-title')}
         </div>
-        <ol class="steps" data-reveal>
+        <ol class="steps">
 {steps}
         </ol>
       </div>
@@ -471,8 +450,8 @@ def why(t):
     return f"""    <section class="section" aria-labelledby="why-title">
       <div class="container why-grid">
         <div data-reveal>
-{section_heading(w['title'], heading_id='why-title')}
-          <a class="button button-secondary" href="#{SECTION_IDS['contact']}">{esc(t['cta_quote'])}</a>
+{section_heading(w['label'], w['title'], heading_id='why-title')}
+          <a class="button button-primary" href="#{SECTION_IDS['contact']}">{esc(t['cta_quote'])}</a>
         </div>
         <ul class="reasons" role="list">
 {items}
@@ -524,10 +503,10 @@ def contact(t, root):
         },
         ensure_ascii=False,
     ).replace("</", "<\\/")  # "</" would end the script element early.
-    return f"""    <section class="section section-brand contact" id="{SECTION_IDS['contact']}" aria-labelledby="contact-title">
+    return f"""    <section class="section section-dark contact" id="{SECTION_IDS['contact']}" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-info" data-reveal>
-{section_heading(c['title'], c['intro'], 'contact-title')}
+{section_heading(c['label'], c['title'], c['intro'], 'contact-title')}
           <dl class="contact-details">
             <div><dt>{esc(c['phone'])}</dt><dd>{phone}</dd></div>
             <div><dt>{esc(c['email'])}</dt><dd>{email}</dd></div>

@@ -24,20 +24,12 @@
   <link rel="preload" href="../assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script>
-    /* Runs before the first paint, so nothing flashes and then disappears:
-       - has-menu keeps the small-screen menu closed from the start;
-       - has-reveal hides content that will fade in (only if motion is allowed).
-       If main.js has not taken over after 3 s, both are undone, so the page
-       stays fully usable even if the script fails to load. */
-    {
-      const root = document.documentElement;
-      root.classList.add("has-menu");
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-        root.classList.add("has-reveal");
-      }
+    /* Hides content that will fade in, before the first paint, so it does not
+       flash. If main.js has not taken over after 3 s, the content is shown. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-reveal");
       setTimeout(() => {
-        if (!root.classList.contains("has-reveal-ready")) root.classList.remove("has-reveal");
-        if (!root.classList.contains("has-menu-ready")) root.classList.remove("has-menu");
+        if (!document.documentElement.classList.contains("has-reveal-ready")) document.documentElement.classList.remove("has-reveal");
       }, 3000);
     }
   </script>
@@ -89,12 +81,13 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-media">
-        <source media="(max-width: 700px)" srcset="../assets/img/hero-roller-tall-640.webp 640w, ../assets/img/hero-roller-tall-1000.webp 1000w" sizes="100vw" width="1000" height="1462">
-        <img src="../assets/img/hero-roller-1600.webp" srcset="../assets/img/hero-roller-960.webp 960w, ../assets/img/hero-roller-1600.webp 1600w, ../assets/img/hero-roller-2400.webp 2400w"
-          sizes="100vw" width="2400" height="1600" alt="Road roller at work on freshly laid asphalt" fetchpriority="high">
+        <source media="(max-width: 700px)" srcset="../assets/img/hero-roller-mobile.webp" width="1300" height="1900">
+        <img src="../assets/img/hero-roller-1600.webp"
+          srcset="../assets/img/hero-roller-1600.webp 1600w, ../assets/img/hero-roller-2600.webp 2600w, ../assets/img/hero-roller-3840.webp 3840w"
+          sizes="100vw" width="2600" height="1734" alt="Road roller at work on freshly laid asphalt" fetchpriority="high">
       </picture>
       <div class="container hero-content">
-        <p class="hero-label">IRS Srl | Road construction</p>
+        <p class="eyebrow">IRS Srl | Road construction</p>
         <h1 class="hero-title" id="hero-title">We build and maintain roads, yards and infrastructure</h1>
         <p class="hero-text">From the subgrade to the final layer of asphalt, with crews, machines and checks for every stage of the work.</p>
         <div class="hero-actions">
@@ -104,68 +97,80 @@
       </div>
     </section>
     <section class="section" id="azienda" aria-labelledby="company-title">
-      <div class="container">
-        <h2 class="statement" id="company-title" data-reveal>A road construction company, from planning to handover</h2>
-        <div class="company-grid">
-          <figure class="company-media" data-reveal>
-            <img src="../assets/img/company-roller-600.webp" srcset="../assets/img/company-roller-600.webp 600w, ../assets/img/company-roller-1000.webp 1000w" sizes="(min-width: 1100px) 680px, (min-width: 860px) 55vw, 92vw" width="1000" height="1500" alt="Yellow road roller on a work site" loading="lazy" decoding="async">
-          </figure>
-          <div class="company-text" data-reveal>
-            <div class="company-body">
-            <p>IRS Srl builds and maintains road surfaces for public bodies, businesses and private clients.</p>
-            <p>We run every job ourselves: site survey, site set-up, the works and the final check. One contact person from start to finish.</p>
-            </div>
-            <dl class="ruled-list">
-            <div><dt>Execution</dt><dd>Crews and machines organised to work safely, even with traffic flowing.</dd></div>
-            <div><dt>Quality</dt><dd>Thickness, temperature and compaction checked while paving, not only at the end.</dd></div>
-            <div><dt>Coordination</dt><dd>Schedules, permits and work stages agreed before the site opens.</dd></div>
-            </dl>
+      <div class="container company-grid">
+        <div class="company-text" data-reveal>
+        <p class="eyebrow">Company</p>
+        <h2 class="section-title" id="company-title">A road construction company, from planning to handover</h2>
+          <div class="company-body">
+          <p>IRS Srl builds and maintains road surfaces for public bodies, businesses and private clients.</p>
+          <p>We run every job ourselves: site survey, site set-up, the works and the final check. One contact person from start to finish.</p>
           </div>
+          <ul class="company-points">
+          <li><h3>Execution</h3><p>Crews and machines organised to work safely, even with traffic flowing.</p></li>
+          <li><h3>Quality</h3><p>Thickness, temperature and compaction checked while paving, not only at the end.</p></li>
+          <li><h3>Coordination</h3><p>Schedules, permits and work stages agreed before the site opens.</p></li>
+          </ul>
         </div>
+        <figure class="company-media" data-reveal>
+          <img src="../assets/img/company-roller-800.webp" srcset="../assets/img/company-roller-800.webp 800w, ../assets/img/company-roller-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 92vw" width="1200" height="1800" alt="Yellow road roller on a work site" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
     <section class="section section-light" id="servizi" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-title" id="services-title">What we do</h2>
-          <p class="section-intro">Complete road works, from preparing the ground to the finished surface.</p>
+        <p class="eyebrow">Services</p>
+        <h2 class="section-title" id="services-title">What we do</h2>
+        <p class="section-intro">Complete road works, from preparing the ground to the finished surface.</p>
         </div>
-        <ul class="tile-grid" role="list">
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-road-construction-480.webp" srcset="../assets/img/service-road-construction-480.webp 480w, ../assets/img/service-road-construction-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Asphalt road crossing open country" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Road construction</h3>
-            <p>New roads and widening: excavation, subgrade, base layers and surfacing.</p>
-            <a class="text-link" href="#contatti" data-service="costruzione">Ask about this<span class="visually-hidden">: Road construction</span></a>
+        <ul class="card-grid" role="list">
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-road-construction-640.webp" srcset="../assets/img/service-road-construction-640.webp 640w, ../assets/img/service-road-construction-1200.webp 1200w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="1200" height="900" alt="Asphalt road crossing open country" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Road construction</h3>
+              <p>New roads and widening: excavation, subgrade, base layers and surfacing.</p>
+              <a class="text-link" href="#contatti" data-service="costruzione">Ask about this<span class="visually-hidden">: Road construction</span></a>
+            </div>
           </li>
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-asphalt-paving-480.webp" srcset="../assets/img/service-asphalt-paving-480.webp 480w, ../assets/img/service-asphalt-paving-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Truck spraying bitumen emulsion on a carriageway" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Asphalt paving</h3>
-            <p>Laying and compacting binder and wearing courses to a high standard.</p>
-            <a class="text-link" href="#contatti" data-service="conglomerato">Ask about this<span class="visually-hidden">: Asphalt paving</span></a>
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-asphalt-paving-640.webp" srcset="../assets/img/service-asphalt-paving-640.webp 640w, ../assets/img/service-asphalt-paving-1200.webp 1200w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="1200" height="900" alt="Truck spraying bitumen emulsion on a carriageway" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Asphalt paving</h3>
+              <p>Laying and compacting binder and wearing courses to a high standard.</p>
+              <a class="text-link" href="#contatti" data-service="conglomerato">Ask about this<span class="visually-hidden">: Asphalt paving</span></a>
+            </div>
           </li>
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-maintenance-480.webp" srcset="../assets/img/service-maintenance-480.webp 480w, ../assets/img/service-maintenance-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Close-up of a smooth asphalt surface" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Road maintenance</h3>
-            <p>Repairing potholes, cracks and subsidence, and resurfacing.</p>
-            <a class="text-link" href="#contatti" data-service="manutenzione">Ask about this<span class="visually-hidden">: Road maintenance</span></a>
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-maintenance-640.webp" srcset="../assets/img/service-maintenance-640.webp 640w, ../assets/img/service-maintenance-900.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="900" height="675" alt="Close-up of a smooth asphalt surface" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Road maintenance</h3>
+              <p>Repairing potholes, cracks and subsidence, and resurfacing.</p>
+              <a class="text-link" href="#contatti" data-service="manutenzione">Ask about this<span class="visually-hidden">: Road maintenance</span></a>
+            </div>
           </li>
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-milling-480.webp" srcset="../assets/img/service-milling-480.webp 480w, ../assets/img/service-milling-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Close-up of asphalt mix" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Milling</h3>
-            <p>Controlled removal of damaged layers, to the depth the design requires.</p>
-            <a class="text-link" href="#contatti" data-service="fresatura">Ask about this<span class="visually-hidden">: Milling</span></a>
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-milling-640.webp" srcset="../assets/img/service-milling-640.webp 640w, ../assets/img/service-milling-900.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="900" height="675" alt="Close-up of asphalt mix" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Milling</h3>
+              <p>Controlled removal of damaged layers, to the depth the design requires.</p>
+              <a class="text-link" href="#contatti" data-service="fresatura">Ask about this<span class="visually-hidden">: Milling</span></a>
+            </div>
           </li>
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-subgrade-480.webp" srcset="../assets/img/service-subgrade-480.webp 480w, ../assets/img/service-subgrade-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Close-up of granular sub-base material" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Subgrade stabilisation and strengthening</h3>
-            <p>Preparing and compacting the ground, so the road carries its loads without sinking.</p>
-            <a class="text-link" href="#contatti" data-service="sottofondi">Ask about this<span class="visually-hidden">: Subgrade stabilisation and strengthening</span></a>
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-subgrade-640.webp" srcset="../assets/img/service-subgrade-640.webp 640w, ../assets/img/service-subgrade-900.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="900" height="675" alt="Close-up of granular sub-base material" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Subgrade stabilisation and strengthening</h3>
+              <p>Preparing and compacting the ground, so the road carries its loads without sinking.</p>
+              <a class="text-link" href="#contatti" data-service="sottofondi">Ask about this<span class="visually-hidden">: Subgrade stabilisation and strengthening</span></a>
+            </div>
           </li>
-          <li class="tile" data-reveal>
-            <div class="tile-media"><img src="../assets/img/service-recycling-480.webp" srcset="../assets/img/service-recycling-480.webp 480w, ../assets/img/service-recycling-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" width="800" height="600" alt="Close-up of crushed stone" loading="lazy" decoding="async"></div>
-            <h3 class="tile-title">Pavement recycling</h3>
-            <p>Reusing milled material in the new surface, where the design allows it.</p>
-            <a class="text-link" href="#contatti" data-service="rigenerazione">Ask about this<span class="visually-hidden">: Pavement recycling</span></a>
+          <li class="card service-card" data-reveal>
+            <div class="card-media"><img src="../assets/img/service-recycling-640.webp" srcset="../assets/img/service-recycling-640.webp 640w, ../assets/img/service-recycling-900.webp 900w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" width="900" height="675" alt="Close-up of crushed stone" loading="lazy" decoding="async"></div>
+            <div class="card-body">
+              <h3 class="card-title">Pavement recycling</h3>
+              <p>Reusing milled material in the new surface, where the design allows it.</p>
+              <a class="text-link" href="#contatti" data-service="rigenerazione">Ask about this<span class="visually-hidden">: Pavement recycling</span></a>
+            </div>
           </li>
         </ul>
       </div>
@@ -173,40 +178,41 @@
     <section class="section section-dark" id="settori" aria-labelledby="sectors-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-title" id="sectors-title">Where we work</h2>
-          <p class="section-intro">Every surface has different loads, schedules and limits. We assess them before proposing a solution.</p>
+        <p class="eyebrow">Sectors</p>
+        <h2 class="section-title" id="sectors-title">Where we work</h2>
+        <p class="section-intro">Every surface has different loads, schedules and limits. We assess them before proposing a solution.</p>
         </div>
         <ul class="sector-grid" role="list">
           <li class="sector" data-reveal>
-            <img class="sector-image" src="../assets/img/sector-roads-600.webp" srcset="../assets/img/sector-roads-600.webp 600w, ../assets/img/sector-roads-1000.webp 1000w" sizes="(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw" width="1000" height="834" alt="White zebra crossing on dark asphalt" loading="lazy" decoding="async">
+            <img class="sector-image" src="../assets/img/sector-roads-800.webp" srcset="../assets/img/sector-roads-800.webp 800w, ../assets/img/sector-roads-1400.webp 1400w" sizes="(min-width: 1100px) 50vw, 92vw" width="1400" height="1167" alt="White zebra crossing on dark asphalt" loading="lazy" decoding="async">
             <div class="sector-text">
               <h3>Roads and streets</h3>
               <p>Urban and rural roads, junctions and crossings.</p>
             </div>
           </li>
           <li class="sector" data-reveal>
-            <img class="sector-image" src="../assets/img/sector-highways-600.webp" srcset="../assets/img/sector-highways-600.webp 600w, ../assets/img/sector-highways-1000.webp 1000w" sizes="(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw" width="1000" height="834" alt="Motorway seen from above between woods" loading="lazy" decoding="async">
+            <img class="sector-image" src="../assets/img/sector-highways-800.webp" srcset="../assets/img/sector-highways-800.webp 800w, ../assets/img/sector-highways-1400.webp 1400w" sizes="(min-width: 1100px) 50vw, 92vw" width="1400" height="1167" alt="Motorway seen from above between woods" loading="lazy" decoding="async">
             <div class="sector-text">
               <h3>Motorways</h3>
               <p>Work in sections, with sites organised to keep traffic disruption low.</p>
             </div>
           </li>
           <li class="sector" data-reveal>
-            <img class="sector-image" src="../assets/img/sector-industrial-600.webp" srcset="../assets/img/sector-industrial-600.webp 600w, ../assets/img/sector-industrial-1000.webp 1000w" sizes="(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw" width="1000" height="584" alt="Dark asphalt surface" loading="lazy" decoding="async">
+            <img class="sector-image" src="../assets/img/sector-industrial-800.webp" srcset="../assets/img/sector-industrial-800.webp 800w, ../assets/img/sector-industrial-1400.webp 1400w" sizes="(min-width: 1100px) 50vw, 92vw" width="1400" height="817" alt="Dark asphalt surface" loading="lazy" decoding="async">
             <div class="sector-text">
               <h3>Industrial, retail and parking areas</h3>
               <p>Yards and car parks that carry heavy vehicles and constant traffic.</p>
             </div>
           </li>
           <li class="sector" data-reveal>
-            <img class="sector-image" src="../assets/img/sector-cycle-lanes-600.webp" srcset="../assets/img/sector-cycle-lanes-600.webp 600w, ../assets/img/sector-cycle-lanes-1000.webp 1000w" sizes="(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw" width="1000" height="834" alt="Red cycle lane in a city street" loading="lazy" decoding="async">
+            <img class="sector-image" src="../assets/img/sector-cycle-lanes-800.webp" srcset="../assets/img/sector-cycle-lanes-800.webp 800w, ../assets/img/sector-cycle-lanes-1400.webp 1400w" sizes="(min-width: 1100px) 50vw, 92vw" width="1400" height="1167" alt="Red cycle lane in a city street" loading="lazy" decoding="async">
             <div class="sector-text">
               <h3>Cycle lanes</h3>
               <p>Cycle and footpaths with even, well-drained surfaces.</p>
             </div>
           </li>
           <li class="sector" data-reveal>
-            <img class="sector-image" src="../assets/img/sector-public-areas-600.webp" srcset="../assets/img/sector-public-areas-600.webp 600w, ../assets/img/sector-public-areas-1000.webp 1000w" sizes="(min-width: 1000px) 400px, (min-width: 640px) 46vw, 92vw" width="1000" height="834" alt="Asphalt runway seen from above with road markings" loading="lazy" decoding="async">
+            <img class="sector-image" src="../assets/img/sector-public-areas-800.webp" srcset="../assets/img/sector-public-areas-800.webp 800w, ../assets/img/sector-public-areas-1400.webp 1400w" sizes="(min-width: 1100px) 50vw, 92vw" width="1400" height="1167" alt="Asphalt runway seen from above with road markings" loading="lazy" decoding="async">
             <div class="sector-text">
               <h3>Infrastructure and public areas</h3>
               <p>Squares, public spaces and large paved surfaces.</p>
@@ -218,13 +224,12 @@
     <section class="section" id="lavori" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-title" id="projects-title">Our work</h2>
+        <p class="eyebrow">Projects</p>
+        <h2 class="section-title" id="projects-title">Our work</h2>
         </div>
         <div class="projects-empty" data-reveal>
-          <div>
-            <h3>Project case studies are being prepared</h3>
-            <p>Completed projects will appear here, with photos, location, type of work and year. For references on work similar to yours, contact us.</p>
-          </div>
+          <h3>Project case studies are being prepared</h3>
+          <p>Completed projects will appear here, with photos, location, type of work and year. For references on work similar to yours, contact us.</p>
           <a class="button button-secondary" href="#contatti">Ask for references</a>
         </div>
       </div>
@@ -232,26 +237,32 @@
     <section class="section section-light" id="metodo" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 class="section-title" id="process-title">How we work</h2>
+        <p class="eyebrow">Approach</p>
+        <h2 class="section-title" id="process-title">How we work</h2>
         </div>
-        <ol class="steps" data-reveal>
+        <ol class="steps">
           <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">01</span>
             <h3>Survey and site visit</h3>
             <p>We check the surface, expected loads and constraints on site.</p>
           </li>
           <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">02</span>
             <h3>Planning</h3>
             <p>We set out the works, materials, schedule and site stages.</p>
           </li>
           <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">03</span>
             <h3>Site preparation</h3>
             <p>Signs, permits and machines ready before work starts.</p>
           </li>
           <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">04</span>
             <h3>Construction</h3>
             <p>Dedicated crews handle every layer, from subgrade to surface.</p>
           </li>
           <li class="step" data-reveal>
+            <span class="step-number" aria-hidden="true">05</span>
             <h3>Quality check and handover</h3>
             <p>We check the finished work and hand it over clean and documented.</p>
           </li>
@@ -261,8 +272,9 @@
     <section class="section" aria-labelledby="why-title">
       <div class="container why-grid">
         <div data-reveal>
-          <h2 class="section-title" id="why-title">A reliable partner for your project</h2>
-          <a class="button button-secondary" href="#contatti">Request a quote</a>
+        <p class="eyebrow">Why IRS</p>
+        <h2 class="section-title" id="why-title">A reliable partner for your project</h2>
+          <a class="button button-primary" href="#contatti">Request a quote</a>
         </div>
         <ul class="reasons" role="list">
           <li class="reason" data-reveal><h3>Technical knowledge</h3><p>We know the materials and methods, and choose the right one for each surface.</p></li>
@@ -272,11 +284,12 @@
         </ul>
       </div>
     </section>
-    <section class="section section-brand contact" id="contatti" aria-labelledby="contact-title">
+    <section class="section section-dark contact" id="contatti" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-info" data-reveal>
-          <h2 class="section-title" id="contact-title">Tell us about your project</h2>
-          <p class="section-intro">Describe the work and we will reply with what is needed for a site visit or a quote.</p>
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title" id="contact-title">Tell us about your project</h2>
+        <p class="section-intro">Describe the work and we will reply with what is needed for a site visit or a quote.</p>
           <dl class="contact-details">
             <div><dt>Phone</dt><dd><span class="pending">To be confirmed</span></dd></div>
             <div><dt>Email</dt><dd><span class="pending">To be confirmed</span></dd></div>

@@ -7,7 +7,7 @@ proposal and must be confirmed by IRS Srl management before launch; no
 figures, certifications or client names are stated anywhere.
 
 Image names refer to files in assets/img without the width suffix,
-e.g. "service-milling" means service-milling-480.webp and -800.webp.
+e.g. "service-milling" means service-milling-640.webp and -900.webp.
 """
 
 # Projects for the "Lavori realizzati" section. Empty until IRS Srl sends
@@ -15,15 +15,12 @@ e.g. "service-milling" means service-milling-480.webp and -800.webp.
 # Each entry needs every key below; "year" may be None.
 # {
 #     "image": "project-via-roma",          # file prefix in assets/img
-#     "image_widths": (480, 800),
+#     "image_widths": (640, 1200),
 #     "year": 2025,
 #     "it": {"name": ..., "location": ..., "type": ..., "text": ..., "alt": ...},
 #     "en": {"name": ..., "location": ..., "type": ..., "text": ..., "alt": ...},
 # }
 PROJECTS = []
-
-# Widths, in pixels, of each service photo file (service-…-480.webp and -800.webp).
-SERVICE_WIDTHS = (480, 800)
 
 # Section ids are shared by both languages so links stay the same.
 SECTION_IDS = {
@@ -94,6 +91,7 @@ TEXT = {
             "image_alt": "Rullo compattatore al lavoro su un manto di asfalto appena steso",
         },
         "company": {
+            "label": "Azienda",
             "title": "Un'impresa di costruzioni stradali, dal progetto alla consegna",
             "paragraphs": [
                 (
@@ -114,6 +112,7 @@ TEXT = {
             "image_alt": "Rullo compattatore giallo in cantiere",
         },
         "services": {
+            "label": "Servizi",
             "title": "Cosa realizziamo",
             "intro": "Lavori stradali completi, dalla preparazione del terreno alla pavimentazione finita.",
             "link": "Richiedi informazioni",
@@ -121,7 +120,7 @@ TEXT = {
                 {
                     "key": "costruzione",
                     "image": "service-road-construction",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 1200),
                     "name": "Costruzione stradale",
                     "text": "Nuove strade e allargamenti: scavi, sottofondo, strati di base e pavimentazione.",
                     "alt": "Strada asfaltata che attraversa la campagna",
@@ -129,7 +128,7 @@ TEXT = {
                 {
                     "key": "conglomerato",
                     "image": "service-asphalt-paving",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 1200),
                     "name": "Pavimentazioni in conglomerato bituminoso",
                     "text": "Stesa e compattazione di strati di collegamento e di usura a regola d'arte.",
                     "alt": "Mezzo che spruzza emulsione bituminosa su una carreggiata",
@@ -137,7 +136,7 @@ TEXT = {
                 {
                     "key": "manutenzione",
                     "image": "service-maintenance",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 900),
                     "name": "Manutenzione stradale",
                     "text": "Ripristino di buche, fessure e cedimenti e rifacimento del manto d'usura.",
                     "alt": "Primo piano di un manto d'asfalto liscio",
@@ -145,7 +144,7 @@ TEXT = {
                 {
                     "key": "fresatura",
                     "image": "service-milling",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 900),
                     "name": "Fresatura",
                     "text": "Rimozione controllata degli strati danneggiati, alla profondità richiesta dal progetto.",
                     "alt": "Primo piano di conglomerato bituminoso",
@@ -153,7 +152,7 @@ TEXT = {
                 {
                     "key": "sottofondi",
                     "image": "service-subgrade",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 900),
                     "name": "Stabilizzazione e consolidamento dei sottofondi",
                     "text": "Preparazione e compattazione del terreno, perché la strada regga i carichi senza cedere.",
                     "alt": "Primo piano di misto granulare per sottofondi",
@@ -161,7 +160,7 @@ TEXT = {
                 {
                     "key": "rigenerazione",
                     "image": "service-recycling",
-                    "widths": SERVICE_WIDTHS,
+                    "widths": (640, 900),
                     "name": "Rigenerazione delle pavimentazioni",
                     "text": "Recupero del materiale fresato nella nuova pavimentazione, dove il progetto lo consente.",
                     "alt": "Primo piano di pietrisco frantumato",
@@ -169,6 +168,7 @@ TEXT = {
             ],
         },
         "sectors": {
+            "label": "Settori di intervento",
             "title": "Dove lavoriamo",
             "intro": "Ogni superficie ha carichi, tempi e vincoli diversi. Li valutiamo prima di proporre una soluzione.",
             "items": [
@@ -205,6 +205,7 @@ TEXT = {
             ],
         },
         "projects": {
+            "label": "Lavori realizzati",
             "title": "I nostri cantieri",
             "empty_title": "Le schede dei lavori sono in preparazione",
             "empty_text": (
@@ -216,6 +217,7 @@ TEXT = {
             "year_label": "Anno",
         },
         "process": {
+            "label": "Metodo",
             "title": "Come lavoriamo",
             "steps": [
                 ("Analisi e sopralluogo", "Verifichiamo sul posto lo stato della superficie, i carichi previsti e i vincoli."),
@@ -226,6 +228,7 @@ TEXT = {
             ],
         },
         "why": {
+            "label": "Perché IRS",
             "title": "Un partner affidabile per il vostro cantiere",
             "items": [
                 ("Competenza tecnica", "Conosciamo materiali e lavorazioni e scegliamo la soluzione adatta a ogni superficie."),
@@ -235,6 +238,7 @@ TEXT = {
             ],
         },
         "contact": {
+            "label": "Contatti",
             "title": "Parliamo del vostro progetto",
             "intro": "Descriveteci il lavoro: vi rispondiamo con le informazioni per un sopralluogo o un preventivo.",
             "phone": "Telefono",
@@ -355,6 +359,7 @@ TEXT = {
             "image_alt": "Road roller at work on freshly laid asphalt",
         },
         "company": {
+            "label": "Company",
             "title": "A road construction company, from planning to handover",
             "paragraphs": [
                 "IRS Srl builds and maintains road surfaces for public bodies, businesses and private clients.",
@@ -371,6 +376,7 @@ TEXT = {
             "image_alt": "Yellow road roller on a work site",
         },
         "services": {
+            "label": "Services",
             "title": "What we do",
             "intro": "Complete road works, from preparing the ground to the finished surface.",
             "link": "Ask about this",
@@ -384,6 +390,7 @@ TEXT = {
             ],
         },
         "sectors": {
+            "label": "Sectors",
             "title": "Where we work",
             "intro": "Every surface has different loads, schedules and limits. We assess them before proposing a solution.",
             "items": [
@@ -395,6 +402,7 @@ TEXT = {
             ],
         },
         "projects": {
+            "label": "Projects",
             "title": "Our work",
             "empty_title": "Project case studies are being prepared",
             "empty_text": (
@@ -405,6 +413,7 @@ TEXT = {
             "year_label": "Year",
         },
         "process": {
+            "label": "Approach",
             "title": "How we work",
             "steps": [
                 ("Survey and site visit", "We check the surface, expected loads and constraints on site."),
@@ -415,6 +424,7 @@ TEXT = {
             ],
         },
         "why": {
+            "label": "Why IRS",
             "title": "A reliable partner for your project",
             "items": [
                 ("Technical knowledge", "We know the materials and methods, and choose the right one for each surface."),
@@ -424,6 +434,7 @@ TEXT = {
             ],
         },
         "contact": {
+            "label": "Contact",
             "title": "Tell us about your project",
             "intro": "Describe the work and we will reply with what is needed for a site visit or a quote.",
             "phone": "Phone",

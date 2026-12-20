@@ -22,6 +22,6 @@
 .legal-note {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-brand);
   background: var(--color-grey-100);
 }

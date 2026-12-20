@@ -1,5 +1,4 @@
-/* Contact section, on the brand blue band: company details, map on
-   request and the quote form on a white panel. */
+/* Contact section: company details, map on request and the quote form. */
 
 .contact-grid {
   display: grid;
@@ -17,13 +16,13 @@
 
 .contact-details > div {
   padding-top: var(--space-3);
-  border-top: 1px solid rgb(255 255 255 / 30%);
+  border-top: 1px solid var(--color-asphalt-line);
 }
 
 .contact-details dt {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
-  color: rgb(255 255 255 / 80%);
+  color: var(--color-grey-300-on-dark);
 }
 
 .contact-details dd {
@@ -48,12 +47,12 @@
   min-height: 220px;
   margin-top: var(--space-6);
   padding: var(--space-5);
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid var(--color-asphalt-line);
   border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 14%);
+  background: var(--color-asphalt);
   font-size: var(--text-sm);
   text-align: center;
-  color: rgb(255 255 255 / 85%);
+  color: var(--color-grey-300-on-dark);
 }
 
 .map iframe {
@@ -204,17 +203,4 @@
   .quote-form .button {
     width: 100%;
   }
-}
-
-/* The section intro sits on blue, so it uses light text. */
-.section-brand .section-intro {
-  color: rgb(255 255 255 / 85%);
-}
-
-.contact .section-title {
-  max-width: 14ch;
-}
-
-.contact-info .section-intro {
-  margin-top: var(--space-4);
 }

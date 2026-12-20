@@ -1,23 +1,15 @@
 /*
- * All animation, in one place.
+ * All entrance animations, in one place.
  *
- * Principles (Emil Kowalski's published guidance on web animation, plus
- * the corporate-web-design skill):
- * - Entering content uses a strong ease-out, travels a short distance and
- *   never starts from nothing (no scale(0), no long slides).
- * - Anything the visitor triggers answers fast: hover 180ms, press 120ms.
- * - Things seen all the time (header, menu links) are not animated on load.
- * - Hover effects only on devices that really hover, so taps on phones do
- *   not leave "stuck" hover states.
- * - Transitions rather than keyframes where possible, so a change of mind
- *   (scrolling back, closing the menu) can interrupt them smoothly.
- * - Only transform, opacity and clip-path move, which browsers can animate
- *   without re-laying out the page.
- * Everything sits inside "no-preference": with reduced motion the page is still.
+ * Rules: content only rises a little and fades in, photos settle from a
+ * slight zoom, lines draw from left to right. Nothing loops, nothing moves
+ * on its own after it has appeared, and nothing waits for the animation
+ * before it can be read or clicked. Everything here sits inside
+ * "no-preference", so people who ask for less motion get a still page.
  */
 
-/* Page changes (language switch, privacy page) cross-fade in browsers that
-   support cross-page transitions. */
+/* Page changes (language switch, privacy page) fade instead of flashing,
+   in browsers that support cross-page transitions. */
 @view-transition {
   navigation: auto;
 }
@@ -25,29 +17,40 @@
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 260ms;
-    animation-timing-function: var(--ease-out);
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-in-out);
   }
 
   /* ------------------------------------------------ Hero, on page load */
 
-  /* Pure CSS, so the first screen animates before the script runs. */
+  /* Pure CSS, so the first screen animates even before the script runs. */
   .hero-media img {
-    animation: settle-image 1800ms var(--ease-out) both;
+    animation: settle-image 2400ms var(--ease-out) both;
   }
 
   .hero-content > * {
     animation: rise-in var(--duration-reveal) var(--ease-out) both;
   }
 
-  .hero-content > :nth-child(1) { animation-delay: 120ms; }
-  .hero-content > :nth-child(2) { animation-delay: 180ms; }
-  .hero-content > :nth-child(3) { animation-delay: 260ms; }
-  .hero-content > :nth-child(4) { animation-delay: 340ms; }
+  .hero-content > :nth-child(1) { animation-delay: 200ms; }
+  .hero-content > :nth-child(2) { animation-delay: 320ms; }
+  .hero-content > :nth-child(3) { animation-delay: 460ms; }
+  .hero-content > :nth-child(4) { animation-delay: 600ms; }
+
+  /* The short bar before the hero label draws in. */
+  .hero .eyebrow::before {
+    animation: draw-line 900ms var(--ease-out) 500ms both;
+    transform-origin: left;
+  }
+
+  .site-header {
+    animation: fade-in 800ms var(--ease-out) both;
+  }
 
   /* ------------------------------------ Sections, as they reach the screen */
 
-  /* has-reveal is set in the page head only when motion is allowed (render.py). */
+  /* has-reveal is set in the page head only when motion is allowed and the
+     browser can tell when items reach the screen; see render.py. */
   .has-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(var(--reveal-distance));
@@ -56,33 +59,41 @@
       transform var(--duration-reveal) var(--ease-out);
   }
 
-  /* A delay applies from the state being entered, so it sits on .is-visible.
-     The script sets --reveal-index for items of one group and clears it
-     once they have settled. */
+  /* A delay only applies from the state being entered, so it sits on
+     .is-visible. Items of one group follow each other (--reveal-index is
+     set by the script and removed once they have settled, so hovers later
+     react at once). */
   .has-reveal [data-reveal].is-visible {
     opacity: 1;
     transform: none;
     transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step));
   }
 
-  /* Tile photos settle from a slight zoom while the tile rises. */
-  .has-reveal .tile[data-reveal] .tile-media img,
-  .has-reveal .company-media[data-reveal] img,
-  .has-reveal .sector[data-reveal] .sector-image {
-    transform: scale(1.04);
+  .has-reveal .card[data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out),
+      box-shadow 500ms var(--ease-out);
   }
 
-  .has-reveal .tile[data-reveal].is-visible .tile-media img,
-  .has-reveal .company-media[data-reveal].is-visible img,
-  .has-reveal .sector[data-reveal].is-visible .sector-image {
+  /* Card photos settle from a slight zoom while the card rises. */
+  .has-reveal .card[data-reveal] .card-media img {
+    transform: scale(1.08);
+  }
+
+  .has-reveal .card[data-reveal].is-visible .card-media img {
     transform: none;
   }
 
-  /* Large photos open upward a little, like a curtain, instead of sliding. */
+  .has-reveal .card[data-reveal].is-visible:hover .card-media img {
+    transform: scale(1.03);
+  }
+
+  /* Large photos open like a curtain from the bottom up. */
   .has-reveal .company-media[data-reveal],
   .has-reveal .sector[data-reveal] {
     transform: none;
-    clip-path: inset(8% 0 0 0 round var(--radius-md));
+    clip-path: inset(18% 0 0 0);
     transition:
       opacity var(--duration-reveal) var(--ease-out),
       clip-path var(--duration-image) var(--ease-out);
@@ -90,96 +101,97 @@
 
   .has-reveal .company-media[data-reveal].is-visible,
   .has-reveal .sector[data-reveal].is-visible {
-    clip-path: inset(0 0 0 0 round var(--radius-md));
-  }
-
-  /* The process road is laid from left to right, then the markers appear
-     one by one, growing from 60% rather than from nothing. The list itself
-     stays put; only its road and steps move. */
-  .has-reveal .steps[data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .has-reveal .steps[data-reveal]::before {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1200ms var(--ease-in-out);
-  }
-
-  .has-reveal .steps[data-reveal].is-visible::before {
     clip-path: inset(0);
   }
 
-  .has-reveal .step[data-reveal]::before {
-    opacity: 0;
-    transform: scale(0.6);
-    transition:
-      opacity 300ms var(--ease-out),
-      transform 300ms var(--ease-out);
+  .has-reveal .company-media[data-reveal] img,
+  .has-reveal .sector[data-reveal] .sector-image {
+    transform: scale(1.1);
   }
 
-  .has-reveal .step[data-reveal].is-visible::before {
+  .has-reveal .company-media[data-reveal].is-visible img,
+  .has-reveal .sector[data-reveal].is-visible .sector-image {
+    transform: none;
+  }
+
+  .has-reveal .sector[data-reveal].is-visible:hover .sector-image {
+    transform: scale(1.04);
+  }
+
+  /* Tile text follows its photo a moment later. */
+  .has-reveal .sector[data-reveal] .sector-text {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+  }
+
+  .has-reveal .sector[data-reveal].is-visible .sector-text {
     opacity: 1;
     transform: none;
-    transition-delay: calc(300ms + var(--reveal-index, 0) * 160ms);
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 300ms);
   }
 
-  /* --------------------------------------------- Feedback the visitor triggers */
+  /* Ruled lines (method steps, company points, reasons) draw from the left. */
+  .has-reveal .step[data-reveal]::after,
+  .has-reveal .step[data-reveal]::before,
+  .has-reveal .company-points li::before,
+  .has-reveal .reason[data-reveal]::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1200ms var(--ease-out);
+  }
+
+  .has-reveal .step[data-reveal].is-visible::after,
+  .has-reveal .step[data-reveal].is-visible::before,
+  .has-reveal [data-reveal].is-visible .company-points li::before,
+  .has-reveal .reason[data-reveal].is-visible::before {
+    transform: none;
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 200ms);
+  }
+
+  /* The blue segment follows once the grey rule is drawn. */
+  .has-reveal .step[data-reveal].is-visible::before {
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 650ms);
+  }
+
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(2)::before { transition-delay: 350ms; }
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(3)::before { transition-delay: 500ms; }
+
+  /* ------------------------------------------------------ Hover details */
 
   .button {
     transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      transform var(--duration-press) var(--ease-out);
-  }
-
-  /* A press shrinks the button slightly, so it feels physical. */
-  .button:active {
-    transform: scale(0.97);
-  }
-
-  .text-link::after {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-
-  /* Mobile menu: fades and drops in from just above, anchored to the header. */
-  .has-menu .main-nav {
-    transform-origin: top center;
-    transition:
-      opacity var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast),
       transform var(--duration-fast) var(--ease-out),
-      visibility 0s linear 0s;
+      box-shadow var(--duration-fast) var(--ease-out);
   }
 
-  .has-menu .main-nav:not(.is-open) {
-    transform: translateY(-6px) scale(0.985);
+  .button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgb(21 67 174 / 28%);
+  }
+
+  .button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .card {
     transition:
-      opacity 140ms var(--ease-out),
-      transform 140ms var(--ease-out),
-      visibility 0s linear 140ms;
+      box-shadow 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+  }
+
+  .card:hover {
+    box-shadow: 0 2px 4px rgb(22 24 27 / 6%), 0 20px 40px rgb(22 24 27 / 10%);
   }
 }
 
-/* Hover only where a real pointer hovers; on touch screens a tap would
-   otherwise leave the effect stuck on. */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .tile:hover .tile-media img,
-  .has-reveal .tile[data-reveal].is-visible:hover .tile-media img {
-    transform: scale(1.03);
-  }
-
-  .sector:hover .sector-image,
-  .has-reveal .sector[data-reveal].is-visible:hover .sector-image {
-    transform: scale(1.03);
-  }
-
-  .text-link:hover::after {
-    transform: translateX(3px);
-  }
-}
-
-/* Keyframes are only used inside the blocks above. */
+/* Keyframes are only used inside the block above. */
 
 @keyframes rise-in {
   from {
@@ -188,8 +200,20 @@
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes settle-image {
   from {
-    transform: scale(1.04);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
   }
 }

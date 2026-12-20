@@ -18,6 +18,7 @@
      grey for content, and the logo blue as the single accent. */
   --color-charcoal: #16181b;
   --color-asphalt: #24272b;
+  --color-asphalt-line: #3a3e44;
   --color-grey-100: #f3f3f1;
   --color-grey-200: #e4e4e0;
   --color-grey-500: #6b6e73;  /* Secondary text on white: 5.2:1 contrast. */
@@ -42,9 +43,8 @@
   --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
   --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
   --text-2xl: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
-  --text-3xl: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
   --text-hero: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
-  --leading-tight: 1.05;
+  --leading-tight: 1.08;
   --leading-body: 1.6;
 
   /* Spacing: a 4px base, named by use. */
@@ -67,27 +67,25 @@
   /* Shapes: small radii keep the look precise and industrial. */
   --radius-sm: 2px;
   --radius-md: 4px;
+  --shadow-card: 0 1px 2px rgb(22 24 27 / 6%), 0 8px 24px rgb(22 24 27 / 6%);
 
   /* Images keep one of two ratios across the site. */
   --ratio-card: 4 / 3;
   --ratio-wide: 16 / 10;
 
-  /* Motion, following Emil Kowalski's published principles: a strong
-     ease-out for anything entering, short times for anything the visitor
-     triggers, small distances, nothing from zero. */
-  --duration-press: 120ms;    /* Button press feedback. */
-  --duration-fast: 180ms;     /* Hover, focus, menu opening. */
-  --duration-reveal: 700ms;   /* Content rising in as it reaches the screen. */
-  --duration-image: 1100ms;   /* Photos settling into place. */
-  --reveal-step: 60ms;        /* Delay between items of one group. */
-  --reveal-distance: 12px;    /* How far content rises as it appears. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);    /* Strong ease-out: quick start, soft landing. */
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* For things moving on screen. */
+  /* Motion: slow to settle, never bouncy. Every animation uses one of
+     these, and all of them stop for people who ask for less motion. */
+  --duration-fast: 200ms;     /* Hover and focus feedback. */
+  --duration-reveal: 1000ms;  /* Content fading in as it reaches the screen. */
+  --duration-image: 1600ms;   /* Photos settling into place. */
+  --reveal-step: 90ms;        /* Delay between items of one group. */
+  --reveal-distance: 28px;    /* How far content rises as it appears. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* Fast start, long soft landing. */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-press: 0ms;
     --duration-fast: 0ms;
     --duration-reveal: 0ms;
     --duration-image: 0ms;
@@ -174,7 +172,6 @@ a {
 }
 
 .section-dark :focus-visible,
-.section-brand :focus-visible,
 .hero :focus-visible {
   outline-color: var(--color-white);
 }
@@ -211,42 +208,45 @@ a {
   white-space: nowrap;
 }
 
-/* Section title and its introduction: stacked on phones, side by side on
-   wide screens, with the introduction aligned to the title's last line. */
-.section-head {
-  display: grid;
-  gap: var(--space-4) var(--space-8);
-  align-items: end;
-  margin-bottom: var(--space-8);
+/* Small uppercase label above section titles. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand);
 }
 
-@media (min-width: 900px) {
-  .section-head:has(.section-intro) {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  }
+/* A short bar, like a road marking, before each label. */
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  background: currentColor;
+}
+
+.section-dark .eyebrow {
+  color: var(--color-brand-on-dark);
 }
 
 .section-title {
-  max-width: 18ch;
+  max-width: 22ch;
   font-size: var(--text-2xl);
 }
 
 .section-intro {
-  max-width: 48ch;
+  max-width: var(--text-width);
+  margin-top: var(--space-4);
   font-size: var(--text-lg);
   color: var(--color-grey-500);
 }
 
 .section-dark .section-intro {
   color: var(--color-grey-300-on-dark);
-}
-
-/* A large opening sentence, used where a section starts with a statement. */
-.statement {
-  max-width: 24ch;
-  margin-bottom: var(--space-8);
-  font-size: var(--text-3xl);
-  letter-spacing: -0.02em;
 }
 
 /* Marks company details that have not been received yet. */
@@ -260,7 +260,7 @@ a {
 }
 
 /* ---- components.css ---- */
-/* Buttons, text links and photo tiles: the shared building blocks. */
+/* Buttons, text links and cards: the shared building blocks. */
 
 .button {
   display: inline-flex;
@@ -332,6 +332,7 @@ a {
 
 .text-link::after {
   content: "→";
+  transition: transform var(--duration-fast);
 }
 
 .text-link:hover {
@@ -339,48 +340,61 @@ a {
   text-underline-offset: 4px;
 }
 
+.text-link:hover::after {
+  transform: translateX(3px);
+}
 
-/* Open tiles: photo, title, text and link, with no box around them, so
-   the photography carries the section (see corporate-web-design). */
-.tile-grid {
+.card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: var(--space-8) var(--space-5);
+  gap: var(--space-5);
 }
 
-.tile {
+.card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.tile-media {
-  aspect-ratio: var(--ratio-card);
-  margin-bottom: var(--space-2);
   overflow: hidden;
   border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.card-media {
+  aspect-ratio: var(--ratio-card);
+  overflow: hidden;
   background: var(--color-grey-200);
 }
 
-.tile-media img {
+.card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--duration-image) var(--ease-out);
 }
 
-.tile-title {
-  font-size: var(--text-xl);
+.card:hover .card-media img {
+  transform: scale(1.03);
 }
 
-.tile p {
-  max-width: 44ch;
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.card-body p {
   color: var(--color-grey-500);
 }
 
-.tile .text-link {
+.card-body .text-link {
   margin-top: auto;
-  padding-top: var(--space-1);
+  padding-top: var(--space-2);
+}
+
+.card-title {
+  font-size: var(--text-xl);
 }
 
 /* ---- header.css ---- */
@@ -470,7 +484,7 @@ a {
   .nav-links a {
     background: linear-gradient(currentColor, currentColor) no-repeat left calc(100% - 4px) / 0 2px;
     background-origin: content-box;
-    transition: background-size 250ms var(--ease-out), color var(--duration-fast);
+    transition: background-size 400ms var(--ease-out), color var(--duration-fast);
   }
 
   .nav-links a:hover,
@@ -609,11 +623,8 @@ a {
     box-shadow: 0 16px 32px rgb(22 24 27 / 12%);
   }
 
-  /* Hidden with visibility rather than display, so motion.css can animate it. */
   .has-menu .main-nav:not(.is-open) {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
+    display: none;
   }
 
   .nav-links {
@@ -659,15 +670,10 @@ a {
 /* ---- sections.css ---- */
 /* Home page sections, in page order. */
 
-main {
-  padding-top: var(--header-height);
-}
-
 .section {
   padding-block: var(--section-padding);
 }
 
-/* Full-width colour bands (see corporate-web-design: colour as flat fields). */
 .section-light {
   background: var(--color-grey-100);
 }
@@ -677,9 +683,12 @@ main {
   color: var(--color-white);
 }
 
-.section-brand {
-  background: var(--color-brand);
-  color: var(--color-white);
+.section-head {
+  margin-bottom: var(--space-7);
+}
+
+main {
+  padding-top: var(--header-height);
 }
 
 /* ---------------------------------------------------------------- Hero */
@@ -718,19 +727,14 @@ main {
     linear-gradient(to right, rgb(22 24 27 / 70%), rgb(22 24 27 / 20%) 60%, transparent 80%);
 }
 
-/* "IRS Srl | Costruzioni stradali": asked for by the brief, set quietly in
-   sentence case so it introduces the headline without competing with it. */
-.hero-label {
-  margin-bottom: var(--space-4);
-  font-size: var(--text-base);
-  font-weight: var(--weight-bold);
-  color: rgb(255 255 255 / 80%);
+.hero .eyebrow {
+  color: var(--color-white); /* The photo behind it changes colour, so blue would get lost. */
 }
 
 .hero-title {
   max-width: 17ch;
   font-size: var(--text-hero);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .hero-text {
@@ -751,28 +755,16 @@ main {
 
 .company-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: start;
-}
-
-.company-media {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  aspect-ratio: var(--ratio-wide);
-  background: var(--color-grey-200);
-}
-
-.company-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 70%;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
 }
 
 .company-body {
   display: grid;
   gap: var(--space-4);
+  max-width: var(--text-width);
+  margin-top: var(--space-5);
   font-size: var(--text-lg);
   color: var(--color-grey-500);
 }
@@ -781,29 +773,46 @@ main {
   color: var(--color-text);
 }
 
-/* Term and description pairs divided by thin rules. */
-.ruled-list {
-  margin-top: var(--space-6);
-}
-
-.ruled-list > div {
+.company-points {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: var(--space-4);
-  padding-block: var(--space-4);
-  border-top: 1px solid var(--color-grey-200);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding: 0;
+  list-style: none;
 }
 
-.ruled-list > div:last-child {
-  border-bottom: 1px solid var(--color-grey-200);
+.company-points li {
+  position: relative;
+  padding-top: var(--space-4);
 }
 
-.ruled-list dt {
-  font-weight: var(--weight-bold);
+/* Drawn as an element rather than a border, so it can draw in (motion.css). */
+.company-points li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-brand);
 }
 
-.ruled-list dd {
+.company-points p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
   color: var(--color-grey-500);
+}
+
+.company-media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 5;
+  background: var(--color-grey-200);
+}
+
+.company-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ------------------------------------------------------------- Sectors */
@@ -848,6 +857,10 @@ main {
   background: linear-gradient(to top, rgb(22 24 27 / 92%), rgb(22 24 27 / 20%) 70%);
 }
 
+.sector:hover .sector-image {
+  transform: scale(1.04);
+}
+
 .sector-text {
   padding: var(--space-5);
 }
@@ -862,80 +875,70 @@ main {
 /* ------------------------------------------------------------ Projects */
 
 .projects-empty {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5) var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 760px;
   padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--color-grey-200);
+  border-left: 4px solid var(--color-brand);
   border-radius: var(--radius-md);
-  background: var(--color-grey-100);
-}
-
-.projects-empty h3 {
-  font-size: var(--text-xl);
 }
 
 .projects-empty p {
-  max-width: 60ch;
-  margin-top: var(--space-2);
+  max-width: var(--text-width);
   color: var(--color-grey-500);
 }
 
 .project-meta {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-brand);
 }
 
 /* ------------------------------------------------------------- Process */
 
-/* The steps sit along a stretch of road: an asphalt strip with a dashed
-   white centre line, and a marker where each step begins. The sequence
-   comes from the list order and the road, not from printed numbers. */
 .steps {
-  --road-height: 14px;
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--space-5);
-  padding-top: calc(var(--road-height) + var(--space-6));
-}
-
-.steps::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--road-height);
-  border-radius: var(--radius-sm);
-  background:
-    repeating-linear-gradient(to right, rgb(255 255 255 / 90%) 0 22px, transparent 22px 40px)
-      0 50% / 100% 2px no-repeat,
-    var(--color-asphalt);
 }
 
 .step {
   position: relative;
+  padding-top: var(--space-6);
 }
 
-/* Marker on the road above each step, in the brand blue. */
+/* Grey rule above each step, with a short blue segment over it, like a
+   progress bar through the steps. Elements, not borders, so they can draw. */
+.step::after,
 .step::before {
   content: "";
   position: absolute;
-  top: calc(-1 * (var(--road-height) + var(--space-6)) - 5px);
+  top: 0;
   left: 0;
-  width: 24px;
-  height: 24px;
-  border: 5px solid var(--color-white);
-  border-radius: 50%;
-  background: var(--color-brand);
-  box-shadow: 0 0 0 1px var(--color-grey-200);
+  height: 2px;
 }
 
-.section-light .step::before {
-  border-color: var(--color-grey-100);
+.step::after {
+  right: 0;
+  background: var(--color-grey-200);
+}
+
+.step::before {
+  z-index: 1;
+  width: 40px;
+  background: var(--color-brand);
+}
+
+.step-number {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-heavy);
+  color: var(--color-brand);
 }
 
 .step p {
@@ -948,7 +951,7 @@ main {
 
 .why-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 0.9fr 1.1fr;
   gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
@@ -959,13 +962,21 @@ main {
 
 .reasons {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-6) var(--space-5);
 }
 
 .reason {
+  position: relative;
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-grey-200);
+}
+
+.reason::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-grey-200);
 }
 
 .reason p {
@@ -976,6 +987,11 @@ main {
 /* --------------------------------------------------------- Small screens */
 
 @media (max-width: 1000px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-5);
+  }
+
   .sector-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -984,31 +1000,6 @@ main {
     grid-row: auto;
     grid-column: span 2;
   }
-
-  /* The road turns vertical and runs down the left of the steps. */
-  .steps {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    padding-top: 0;
-    padding-left: calc(var(--road-height) + var(--space-6));
-  }
-
-  .steps::before {
-    top: 0;
-    bottom: 0;
-    right: auto;
-    width: var(--road-height);
-    height: auto;
-    background:
-      repeating-linear-gradient(to bottom, rgb(255 255 255 / 90%) 0 22px, transparent 22px 40px)
-        50% 0 / 2px 100% no-repeat,
-      var(--color-asphalt);
-  }
-
-  .step::before {
-    top: 0;
-    left: calc(-1 * (var(--road-height) + var(--space-6)) - 5px);
-  }
 }
 
 @media (max-width: 860px) {
@@ -1016,14 +1007,29 @@ main {
   .why-grid {
     grid-template-columns: 1fr;
   }
+
+  .company-media {
+    aspect-ratio: var(--ratio-wide);
+    order: -1;
+  }
+
+  .company-points {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
 }
 
 @media (max-width: 640px) {
+  .section-head {
+    margin-bottom: var(--space-6);
+  }
+
   .hero-actions .button {
     width: 100%;
   }
 
   .sector-grid,
+  .steps,
   .reasons {
     grid-template-columns: 1fr;
   }
@@ -1035,16 +1041,10 @@ main {
   .sector {
     min-height: 240px;
   }
-
-  .ruled-list > div {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-  }
 }
 
 /* ---- contact.css ---- */
-/* Contact section, on the brand blue band: company details, map on
-   request and the quote form on a white panel. */
+/* Contact section: company details, map on request and the quote form. */
 
 .contact-grid {
   display: grid;
@@ -1062,13 +1062,13 @@ main {
 
 .contact-details > div {
   padding-top: var(--space-3);
-  border-top: 1px solid rgb(255 255 255 / 30%);
+  border-top: 1px solid var(--color-asphalt-line);
 }
 
 .contact-details dt {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
-  color: rgb(255 255 255 / 80%);
+  color: var(--color-grey-300-on-dark);
 }
 
 .contact-details dd {
@@ -1093,12 +1093,12 @@ main {
   min-height: 220px;
   margin-top: var(--space-6);
   padding: var(--space-5);
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid var(--color-asphalt-line);
   border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 14%);
+  background: var(--color-asphalt);
   font-size: var(--text-sm);
   text-align: center;
-  color: rgb(255 255 255 / 85%);
+  color: var(--color-grey-300-on-dark);
 }
 
 .map iframe {
@@ -1251,19 +1251,6 @@ main {
   }
 }
 
-/* The section intro sits on blue, so it uses light text. */
-.section-brand .section-intro {
-  color: rgb(255 255 255 / 85%);
-}
-
-.contact .section-title {
-  max-width: 14ch;
-}
-
-.contact-info .section-intro {
-  margin-top: var(--space-4);
-}
-
 /* ---- footer.css ---- */
 /* Footer on light grey, so the blue logo keeps its true colour. */
 
@@ -1347,25 +1334,17 @@ main {
 
 /* ---- motion.css ---- */
 /*
- * All animation, in one place.
+ * All entrance animations, in one place.
  *
- * Principles (Emil Kowalski's published guidance on web animation, plus
- * the corporate-web-design skill):
- * - Entering content uses a strong ease-out, travels a short distance and
- *   never starts from nothing (no scale(0), no long slides).
- * - Anything the visitor triggers answers fast: hover 180ms, press 120ms.
- * - Things seen all the time (header, menu links) are not animated on load.
- * - Hover effects only on devices that really hover, so taps on phones do
- *   not leave "stuck" hover states.
- * - Transitions rather than keyframes where possible, so a change of mind
- *   (scrolling back, closing the menu) can interrupt them smoothly.
- * - Only transform, opacity and clip-path move, which browsers can animate
- *   without re-laying out the page.
- * Everything sits inside "no-preference": with reduced motion the page is still.
+ * Rules: content only rises a little and fades in, photos settle from a
+ * slight zoom, lines draw from left to right. Nothing loops, nothing moves
+ * on its own after it has appeared, and nothing waits for the animation
+ * before it can be read or clicked. Everything here sits inside
+ * "no-preference", so people who ask for less motion get a still page.
  */
 
-/* Page changes (language switch, privacy page) cross-fade in browsers that
-   support cross-page transitions. */
+/* Page changes (language switch, privacy page) fade instead of flashing,
+   in browsers that support cross-page transitions. */
 @view-transition {
   navigation: auto;
 }
@@ -1373,29 +1352,40 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 260ms;
-    animation-timing-function: var(--ease-out);
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-in-out);
   }
 
   /* ------------------------------------------------ Hero, on page load */
 
-  /* Pure CSS, so the first screen animates before the script runs. */
+  /* Pure CSS, so the first screen animates even before the script runs. */
   .hero-media img {
-    animation: settle-image 1800ms var(--ease-out) both;
+    animation: settle-image 2400ms var(--ease-out) both;
   }
 
   .hero-content > * {
     animation: rise-in var(--duration-reveal) var(--ease-out) both;
   }
 
-  .hero-content > :nth-child(1) { animation-delay: 120ms; }
-  .hero-content > :nth-child(2) { animation-delay: 180ms; }
-  .hero-content > :nth-child(3) { animation-delay: 260ms; }
-  .hero-content > :nth-child(4) { animation-delay: 340ms; }
+  .hero-content > :nth-child(1) { animation-delay: 200ms; }
+  .hero-content > :nth-child(2) { animation-delay: 320ms; }
+  .hero-content > :nth-child(3) { animation-delay: 460ms; }
+  .hero-content > :nth-child(4) { animation-delay: 600ms; }
+
+  /* The short bar before the hero label draws in. */
+  .hero .eyebrow::before {
+    animation: draw-line 900ms var(--ease-out) 500ms both;
+    transform-origin: left;
+  }
+
+  .site-header {
+    animation: fade-in 800ms var(--ease-out) both;
+  }
 
   /* ------------------------------------ Sections, as they reach the screen */
 
-  /* has-reveal is set in the page head only when motion is allowed (render.py). */
+  /* has-reveal is set in the page head only when motion is allowed and the
+     browser can tell when items reach the screen; see render.py. */
   .has-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(var(--reveal-distance));
@@ -1404,33 +1394,41 @@ main {
       transform var(--duration-reveal) var(--ease-out);
   }
 
-  /* A delay applies from the state being entered, so it sits on .is-visible.
-     The script sets --reveal-index for items of one group and clears it
-     once they have settled. */
+  /* A delay only applies from the state being entered, so it sits on
+     .is-visible. Items of one group follow each other (--reveal-index is
+     set by the script and removed once they have settled, so hovers later
+     react at once). */
   .has-reveal [data-reveal].is-visible {
     opacity: 1;
     transform: none;
     transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step));
   }
 
-  /* Tile photos settle from a slight zoom while the tile rises. */
-  .has-reveal .tile[data-reveal] .tile-media img,
-  .has-reveal .company-media[data-reveal] img,
-  .has-reveal .sector[data-reveal] .sector-image {
-    transform: scale(1.04);
+  .has-reveal .card[data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out),
+      box-shadow 500ms var(--ease-out);
   }
 
-  .has-reveal .tile[data-reveal].is-visible .tile-media img,
-  .has-reveal .company-media[data-reveal].is-visible img,
-  .has-reveal .sector[data-reveal].is-visible .sector-image {
+  /* Card photos settle from a slight zoom while the card rises. */
+  .has-reveal .card[data-reveal] .card-media img {
+    transform: scale(1.08);
+  }
+
+  .has-reveal .card[data-reveal].is-visible .card-media img {
     transform: none;
   }
 
-  /* Large photos open upward a little, like a curtain, instead of sliding. */
+  .has-reveal .card[data-reveal].is-visible:hover .card-media img {
+    transform: scale(1.03);
+  }
+
+  /* Large photos open like a curtain from the bottom up. */
   .has-reveal .company-media[data-reveal],
   .has-reveal .sector[data-reveal] {
     transform: none;
-    clip-path: inset(8% 0 0 0 round var(--radius-md));
+    clip-path: inset(18% 0 0 0);
     transition:
       opacity var(--duration-reveal) var(--ease-out),
       clip-path var(--duration-image) var(--ease-out);
@@ -1438,96 +1436,97 @@ main {
 
   .has-reveal .company-media[data-reveal].is-visible,
   .has-reveal .sector[data-reveal].is-visible {
-    clip-path: inset(0 0 0 0 round var(--radius-md));
-  }
-
-  /* The process road is laid from left to right, then the markers appear
-     one by one, growing from 60% rather than from nothing. The list itself
-     stays put; only its road and steps move. */
-  .has-reveal .steps[data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .has-reveal .steps[data-reveal]::before {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1200ms var(--ease-in-out);
-  }
-
-  .has-reveal .steps[data-reveal].is-visible::before {
     clip-path: inset(0);
   }
 
-  .has-reveal .step[data-reveal]::before {
-    opacity: 0;
-    transform: scale(0.6);
-    transition:
-      opacity 300ms var(--ease-out),
-      transform 300ms var(--ease-out);
+  .has-reveal .company-media[data-reveal] img,
+  .has-reveal .sector[data-reveal] .sector-image {
+    transform: scale(1.1);
   }
 
-  .has-reveal .step[data-reveal].is-visible::before {
+  .has-reveal .company-media[data-reveal].is-visible img,
+  .has-reveal .sector[data-reveal].is-visible .sector-image {
+    transform: none;
+  }
+
+  .has-reveal .sector[data-reveal].is-visible:hover .sector-image {
+    transform: scale(1.04);
+  }
+
+  /* Tile text follows its photo a moment later. */
+  .has-reveal .sector[data-reveal] .sector-text {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+  }
+
+  .has-reveal .sector[data-reveal].is-visible .sector-text {
     opacity: 1;
     transform: none;
-    transition-delay: calc(300ms + var(--reveal-index, 0) * 160ms);
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 300ms);
   }
 
-  /* --------------------------------------------- Feedback the visitor triggers */
+  /* Ruled lines (method steps, company points, reasons) draw from the left. */
+  .has-reveal .step[data-reveal]::after,
+  .has-reveal .step[data-reveal]::before,
+  .has-reveal .company-points li::before,
+  .has-reveal .reason[data-reveal]::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1200ms var(--ease-out);
+  }
+
+  .has-reveal .step[data-reveal].is-visible::after,
+  .has-reveal .step[data-reveal].is-visible::before,
+  .has-reveal [data-reveal].is-visible .company-points li::before,
+  .has-reveal .reason[data-reveal].is-visible::before {
+    transform: none;
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 200ms);
+  }
+
+  /* The blue segment follows once the grey rule is drawn. */
+  .has-reveal .step[data-reveal].is-visible::before {
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step) + 650ms);
+  }
+
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(2)::before { transition-delay: 350ms; }
+  .has-reveal [data-reveal].is-visible .company-points li:nth-child(3)::before { transition-delay: 500ms; }
+
+  /* ------------------------------------------------------ Hover details */
 
   .button {
     transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      transform var(--duration-press) var(--ease-out);
-  }
-
-  /* A press shrinks the button slightly, so it feels physical. */
-  .button:active {
-    transform: scale(0.97);
-  }
-
-  .text-link::after {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-
-  /* Mobile menu: fades and drops in from just above, anchored to the header. */
-  .has-menu .main-nav {
-    transform-origin: top center;
-    transition:
-      opacity var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast),
       transform var(--duration-fast) var(--ease-out),
-      visibility 0s linear 0s;
+      box-shadow var(--duration-fast) var(--ease-out);
   }
 
-  .has-menu .main-nav:not(.is-open) {
-    transform: translateY(-6px) scale(0.985);
+  .button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgb(21 67 174 / 28%);
+  }
+
+  .button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .card {
     transition:
-      opacity 140ms var(--ease-out),
-      transform 140ms var(--ease-out),
-      visibility 0s linear 140ms;
+      box-shadow 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+  }
+
+  .card:hover {
+    box-shadow: 0 2px 4px rgb(22 24 27 / 6%), 0 20px 40px rgb(22 24 27 / 10%);
   }
 }
 
-/* Hover only where a real pointer hovers; on touch screens a tap would
-   otherwise leave the effect stuck on. */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .tile:hover .tile-media img,
-  .has-reveal .tile[data-reveal].is-visible:hover .tile-media img {
-    transform: scale(1.03);
-  }
-
-  .sector:hover .sector-image,
-  .has-reveal .sector[data-reveal].is-visible:hover .sector-image {
-    transform: scale(1.03);
-  }
-
-  .text-link:hover::after {
-    transform: translateX(3px);
-  }
-}
-
-/* Keyframes are only used inside the blocks above. */
+/* Keyframes are only used inside the block above. */
 
 @keyframes rise-in {
   from {
@@ -1536,9 +1535,21 @@ main {
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes settle-image {
   from {
-    transform: scale(1.04);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -1567,6 +1578,6 @@ main {
 .legal-note {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-brand);
   background: var(--color-grey-100);
 }
