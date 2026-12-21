@@ -58,37 +58,83 @@ main {
   transform-origin: 50% 100%;
 }
 
-/* Darkens the photo behind the text, so it stays readable on any crop. */
+/* As in version 1: a soft shade in the sky behind the headline, a darker
+   one on the asphalt behind the text. The white header haze sits on top. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    /* Dark only on the asphalt, under the text; the sky stays clear so the
-       white header haze melts into it. */
-    linear-gradient(to top, rgb(18 19 21 / 90%) 0%, rgb(18 19 21 / 55%) 38%, transparent 66%),
-    linear-gradient(to right, rgb(18 19 21 / 45%), transparent 60%);
+    linear-gradient(180deg, rgb(8 22 42 / 55%), rgb(8 22 42 / 30%) 40%, transparent 60%),
+    linear-gradient(0deg, rgb(18 19 21 / 85%), transparent 38%);
+}
+
+/* Headline in the sky, details on the asphalt, as in version 1: the
+   photo's horizon and centre line stay clear between them. */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: calc(var(--header-height) + clamp(32px, 9vh, 120px)) clamp(26px, 5vh, 56px);
 }
 
 .hero-title {
-  max-width: 17ch;
-  font-size: var(--text-hero);
-  letter-spacing: -0.02em;
+  font-size: clamp(50px, min(8.8vw, 17vh), 168px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
 }
 
 .hero-text {
-  max-width: 52ch;
-  margin-top: var(--space-5);
-  font-size: var(--text-lg);
-  color: rgb(255 255 255 / 88%);
+  max-width: min(27em, 40vw); /* Stops before the centre line. */
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 90%);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+}
+
+@media (max-width: 760px) {
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgb(8 22 42 / 55%), rgb(8 22 42 / 28%) 40%, transparent 56%),
+      linear-gradient(0deg, rgb(18 19 21 / 96%) 24%, transparent 50%);
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 14.5vw, 100px);
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+
+  .hero-text {
+    max-width: none;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
 }
 
 /* ------------------------------------------------------------- Company */

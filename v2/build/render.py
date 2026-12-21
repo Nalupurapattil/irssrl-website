@@ -364,10 +364,12 @@ def hero(t, root):
       </picture>
       <div class="container hero-content">
         <h1 class="hero-title" id="hero-title">{esc(h['title'])}</h1>
-        <p class="hero-text">{esc(h['text'])}</p>
-        <div class="hero-actions">
-          <a class="button button-primary button-large" href="#{SECTION_IDS['contact']}">{esc(t['cta_quote'])}</a>
-          <a class="button button-outline-light button-large" href="#{SECTION_IDS['services']}">{esc(h['secondary'])}</a>
+        <div class="hero-bottom">
+          <p class="hero-text">{esc(h['text'])}</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#{SECTION_IDS['contact']}">{esc(t['cta_quote'])}</a>
+            <a class="button button-outline-light button-large" href="#{SECTION_IDS['services']}">{esc(h['secondary'])}</a>
+          </div>
         </div>
       </div>
     </section>"""

@@ -88,7 +88,7 @@ TEXT = {
         "cta_quote": "Richiedi un preventivo",
         "cta_quote_short": "Preventivo",
         "hero": {
-            "title": "Costruiamo e manteniamo strade, piazzali e infrastrutture",
+            "title": "Costruiamo le strade di domani",  # As in version 1
             "text": (
                 "Dal sottofondo all'ultimo strato di asfalto, con squadre, mezzi "
                 "e controlli dedicati a ogni fase del cantiere."
@@ -360,7 +360,7 @@ TEXT = {
         "cta_quote": "Request a quote",
         "cta_quote_short": "Quote",
         "hero": {
-            "title": "We build and maintain roads, yards and infrastructure",
+            "title": "We build the roads ahead",  # As in version 1
             "text": (
                 "From the subgrade to the final layer of asphalt, with crews, machines "
                 "and checks for every stage of the work."
