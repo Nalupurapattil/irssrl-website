@@ -364,11 +364,101 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .sector:first-child {
-    grid-column: auto;
+  /* Phones: services become compact rows (small photo beside the text)
+     and sectors sit two by two, so each section fits in about one screen
+     instead of one photo per screen. */
+  .card-grid:has(.service-card) {
+    gap: var(--space-3);
   }
 
-  .sector {
-    min-height: 240px;
+  .service-card {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: stretch;
+  }
+
+  .service-card .card-media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 76px;
+  }
+
+  .service-card .card-body {
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+
+  .service-card .card-title {
+    font-size: var(--text-base);
+    line-height: 1.25;
+  }
+
+  .service-card .card-body p {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  /* The whole row is the "ask about this service" link: its words stay for
+     screen readers, an arrow marks it, and the link's area covers the row. */
+  .service-card {
+    position: relative;
+  }
+
+  .service-card .card-title {
+    padding-right: var(--space-5);
+  }
+
+  .service-card .text-link {
+    position: static;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .service-card .text-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .service-card .text-link::after {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    font-size: var(--text-lg);
+    line-height: 1.25;
+  }
+
+  .service-card .text-link:focus-visible {
+    outline: none;
+  }
+
+  .service-card:has(.text-link:focus-visible) {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .sector-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    gap: var(--space-3);
+  }
+
+  .sector:first-child {
+    grid-column: span 2;
+  }
+
+  .sector-text {
+    padding: var(--space-3);
+  }
+
+  .sector-text h3 {
+    font-size: var(--text-base);
+    line-height: 1.25;
+  }
+
+  .sector-text p {
+    font-size: 0.8125rem; /* 13px, the smallest size the type rules allow */
+    line-height: 1.4;
   }
 }
