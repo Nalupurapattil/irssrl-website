@@ -187,41 +187,101 @@ def section_link(t, root, page_type, key):
     return f"{home}#{SECTION_IDS[key]}"
 
 
+def nav_item(root, href, image, title, text=None):
+    """One entry of a header drop-down: thumbnail, title and optional line."""
+    small = f"\n              <small>{esc(text)}</small>" if text else ""
+    return f"""          <a href="{href}">
+            <img src="{root}assets/img/thumb-{image}.webp" width="44" height="44" alt="">
+            <span>
+              <b>{esc(title)}</b>{small}
+            </span>
+          </a>"""
+
+
+def nav_group(group_id, label, entries, wide=False):
+    """A header link that opens a drop-down card of entries (see main.js)."""
+    panel_class = "nav-panel nav-panel-wide" if wide else "nav-panel"
+    return f"""      <li class="nav-group" data-nav-group>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="{group_id}">
+          <span>{esc(label)}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="{panel_class}" id="{group_id}">
+{entries}
+        </div>
+      </li>"""
+
+
 def header(t, root, paths, page_type):
-    """Site header: logo, section links, language switch and quote button."""
-    links = "\n".join(
-        f'          <li><a href="{section_link(t, root, page_type, key)}">{esc(label)}</a></li>'
-        for key, label in t["nav"]
-    )
+    """Site header in the layout of version 1: logo, centred links with
+    drop-down cards, language switch and quote button. On small screens a
+    Menu button opens a full-screen menu (a native <dialog>)."""
+    labels = dict(t["nav"])
+    link = lambda key: section_link(t, root, page_type, key)
     other = "en" if t["lang"] == "it" else "it"
     other_href = f"{root}{paths[other]}" or "./"
     home_href = (f"{root}en/" if t["lang"] == "en" else root) or "./"
-    quote_href = section_link(t, root, page_type, "contact")
+    ui = t["ui"]
+
+    company_entries = "\n".join(
+        nav_item(root, link(key), image, title, text) for key, title, text, image in t["nav_company"]
+    )
+    service_entries = "\n".join(
+        nav_item(root, link("services"), item["image"], item["name"]) for item in t["services"]["items"]
+    )
+    sector_entries = "\n".join(
+        nav_item(root, link("sectors"), item["image"], item["name"]) for item in t["sectors"]["items"]
+    )
+    groups = "\n".join([
+        nav_group("nav-company", labels["company"], company_entries),
+        nav_group("nav-services", labels["services"], service_entries, wide=True),
+        nav_group("nav-sectors", labels["sectors"], sector_entries, wide=True),
+        f'      <li><a class="nav-link" href="{link("contact")}">{esc(labels["contact"])}</a></li>',
+    ])
+
+    # The full-screen menu lists every section, in page order.
+    menu_keys = ["company", "services", "sectors", "projects", "process", "contact"]
+    menu_titles = {key: title for key, title, _, _ in t["nav_company"]}
+    menu_links = "\n".join(
+        f'      <a href="{link(key)}">{esc(menu_titles.get(key) or labels[key])}</a>' for key in menu_keys
+    )
+    language = f"""<div class="language-switch" role="group" aria-label="{esc(ui['lang_label'])}">
+      <span aria-current="true">{t['lang'].upper()}</span>
+      <a href="{other_href}" hreflang="{other}" lang="{other}" title="{esc(t['other_lang_label'])}">{other.upper()}</a>
+    </div>"""
+    brand_images = f"""<img src="{root}assets/img/logo-mark.png" width="249" height="176" alt="">
+    <img src="{root}assets/img/logo-name.png" width="339" height="84" alt="">"""
     return f"""  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand" href="{home_href}" aria-label="{esc(t['ui']['home_link'])}">
-        <img src="{root}assets/img/logo-mark.png" width="249" height="176" alt="">
-        <img src="{root}assets/img/logo-name.png" width="339" height="84" alt="">
-      </a>
-      <nav class="main-nav" id="main-nav" aria-label="{esc(t['ui']['nav_label'])}" data-nav>
-        <ul class="nav-links">
-{links}
-        </ul>
-        <div class="nav-extra">
-          <div class="language" aria-label="{esc(t['ui']['lang_label'])}">
-            <span class="language-current" aria-current="true">{t['lang'].upper()}</span>
-            <a href="{other_href}" hreflang="{other}" lang="{other}" title="{esc(t['other_lang_label'])}">{other.upper()}</a>
-          </div>
-          <a class="button button-primary nav-quote" href="{quote_href}">{esc(t['cta_quote'])}</a>
-        </div>
-      </nav>
-      <a class="button button-primary header-quote" href="{quote_href}">{esc(t['cta_quote_short'])}</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"
-        data-menu-button data-label-open="{esc(t['ui']['menu_open'])}" data-label-close="{esc(t['ui']['menu_close'])}">
-        <span class="menu-icon" aria-hidden="true"></span><span data-menu-label>{esc(t['ui']['menu_open'])}</span>
-      </button>
+  <a class="brand" href="{home_href}" aria-label="{esc(ui['home_link'])}">
+    {brand_images}
+  </a>
+  <nav class="main-nav" aria-label="{esc(ui['nav_label'])}">
+    <ul>
+{groups}
+    </ul>
+  </nav>
+  <div class="header-actions">
+    {language}
+    <a class="header-button header-contact" href="{link('contact')}">{esc(t['cta_quote'])}</a>
+    <button class="header-button menu-button" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-open>{esc(ui['menu_open'])}</button>
+  </div>
+  </header>
+
+  <dialog class="mobile-menu" id="mobile-menu" aria-label="{esc(ui['menu_open'])}" data-mobile-menu>
+    <div class="mobile-menu-top">
+      <span class="brand" aria-hidden="true">
+    {brand_images}
+      </span>
+      <button class="header-button" type="button" data-menu-close>{esc(ui['menu_close'])}</button>
     </div>
-  </header>"""
+    <nav aria-label="{esc(ui['nav_label'])}">
+{menu_links}
+    </nav>
+    <div class="mobile-menu-bottom">
+    {language}
+      <a class="button button-primary" href="{link('contact')}">{esc(t['cta_quote'])}</a>
+    </div>
+  </dialog>"""
 
 
 def footer(t, root, page_type):
@@ -300,7 +360,6 @@ def hero(t, root):
           sizes="100vw" data-hero-image width="{wide_width}" height="{wide_height}" alt="{esc(h['image_alt'])}" fetchpriority="high">
       </picture>
       <div class="container hero-content">
-        <p class="eyebrow">{esc(h['label'])}</p>
         <h1 class="hero-title" id="hero-title">{esc(h['title'])}</h1>
         <p class="hero-text">{esc(h['text'])}</p>
         <div class="hero-actions">

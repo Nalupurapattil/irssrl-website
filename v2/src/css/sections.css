@@ -71,10 +71,6 @@ main {
     linear-gradient(to right, rgb(18 19 21 / 45%), transparent 60%);
 }
 
-.hero .eyebrow {
-  color: var(--color-white); /* The photo behind it changes colour, so blue would get lost. */
-}
-
 .hero-title {
   max-width: 17ch;
   font-size: var(--text-hero);

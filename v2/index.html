@@ -50,34 +50,160 @@
 <body class="page-home">
   <a class="skip-link" href="#main">Vai al contenuto</a>
   <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand" href="./" aria-label="IRS Srl, pagina iniziale">
-        <img src="assets/img/logo-mark.png" width="249" height="176" alt="">
-        <img src="assets/img/logo-name.png" width="339" height="84" alt="">
-      </a>
-      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale" data-nav>
-        <ul class="nav-links">
-          <li><a href="#azienda">Azienda</a></li>
-          <li><a href="#servizi">Servizi</a></li>
-          <li><a href="#settori">Settori di intervento</a></li>
-          <li><a href="#lavori">Lavori realizzati</a></li>
-          <li><a href="#contatti">Contatti</a></li>
-        </ul>
-        <div class="nav-extra">
-          <div class="language" aria-label="Lingua">
-            <span class="language-current" aria-current="true">IT</span>
-            <a href="en/" hreflang="en" lang="en" title="English">EN</a>
-          </div>
-          <a class="button button-primary nav-quote" href="#contatti">Richiedi un preventivo</a>
+  <a class="brand" href="./" aria-label="IRS Srl, pagina iniziale">
+    <img src="assets/img/logo-mark.png" width="249" height="176" alt="">
+    <img src="assets/img/logo-name.png" width="339" height="84" alt="">
+  </a>
+  <nav class="main-nav" aria-label="Navigazione principale">
+    <ul>
+      <li class="nav-group" data-nav-group>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-company">
+          <span>Azienda</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-panel" id="nav-company">
+          <a href="#azienda">
+            <img src="assets/img/thumb-company-roller.webp" width="44" height="44" alt="">
+            <span>
+              <b>Chi siamo</b>
+              <small>Chi è IRS e come lavora</small>
+            </span>
+          </a>
+          <a href="#metodo">
+            <img src="assets/img/thumb-sector-roads.webp" width="44" height="44" alt="">
+            <span>
+              <b>Come lavoriamo</b>
+              <small>Dal sopralluogo alla consegna</small>
+            </span>
+          </a>
+          <a href="#lavori">
+            <img src="assets/img/thumb-service-asphalt-paving.webp" width="44" height="44" alt="">
+            <span>
+              <b>Lavori realizzati</b>
+              <small>I cantieri completati</small>
+            </span>
+          </a>
         </div>
-      </nav>
-      <a class="button button-primary header-quote" href="#contatti">Preventivo</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"
-        data-menu-button data-label-open="Menu" data-label-close="Chiudi">
-        <span class="menu-icon" aria-hidden="true"></span><span data-menu-label>Menu</span>
-      </button>
+      </li>
+      <li class="nav-group" data-nav-group>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-services">
+          <span>Servizi</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-panel nav-panel-wide" id="nav-services">
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-road-construction.webp" width="44" height="44" alt="">
+            <span>
+              <b>Costruzione stradale</b>
+            </span>
+          </a>
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-asphalt-paving.webp" width="44" height="44" alt="">
+            <span>
+              <b>Pavimentazioni in conglomerato bituminoso</b>
+            </span>
+          </a>
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-maintenance.webp" width="44" height="44" alt="">
+            <span>
+              <b>Manutenzione stradale</b>
+            </span>
+          </a>
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-milling.webp" width="44" height="44" alt="">
+            <span>
+              <b>Fresatura</b>
+            </span>
+          </a>
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-subgrade.webp" width="44" height="44" alt="">
+            <span>
+              <b>Stabilizzazione e consolidamento dei sottofondi</b>
+            </span>
+          </a>
+          <a href="#servizi">
+            <img src="assets/img/thumb-service-recycling.webp" width="44" height="44" alt="">
+            <span>
+              <b>Rigenerazione delle pavimentazioni</b>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li class="nav-group" data-nav-group>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-sectors">
+          <span>Settori di intervento</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-panel nav-panel-wide" id="nav-sectors">
+          <a href="#settori">
+            <img src="assets/img/thumb-sector-roads.webp" width="44" height="44" alt="">
+            <span>
+              <b>Strade e viabilità</b>
+            </span>
+          </a>
+          <a href="#settori">
+            <img src="assets/img/thumb-sector-highways.webp" width="44" height="44" alt="">
+            <span>
+              <b>Autostrade</b>
+            </span>
+          </a>
+          <a href="#settori">
+            <img src="assets/img/thumb-sector-industrial.webp" width="44" height="44" alt="">
+            <span>
+              <b>Aree industriali, commerciali e parcheggi</b>
+            </span>
+          </a>
+          <a href="#settori">
+            <img src="assets/img/thumb-sector-cycle-lanes.webp" width="44" height="44" alt="">
+            <span>
+              <b>Piste ciclabili</b>
+            </span>
+          </a>
+          <a href="#settori">
+            <img src="assets/img/thumb-sector-public-areas.webp" width="44" height="44" alt="">
+            <span>
+              <b>Infrastrutture e aree pubbliche</b>
+            </span>
+          </a>
+        </div>
+      </li>
+      <li><a class="nav-link" href="#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <div class="language-switch" role="group" aria-label="Lingua">
+      <span aria-current="true">IT</span>
+      <a href="en/" hreflang="en" lang="en" title="English">EN</a>
     </div>
+    <a class="header-button header-contact" href="#contatti">Richiedi un preventivo</a>
+    <button class="header-button menu-button" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-open>Menu</button>
+  </div>
   </header>
+
+  <dialog class="mobile-menu" id="mobile-menu" aria-label="Menu" data-mobile-menu>
+    <div class="mobile-menu-top">
+      <span class="brand" aria-hidden="true">
+    <img src="assets/img/logo-mark.png" width="249" height="176" alt="">
+    <img src="assets/img/logo-name.png" width="339" height="84" alt="">
+      </span>
+      <button class="header-button" type="button" data-menu-close>Chiudi</button>
+    </div>
+    <nav aria-label="Navigazione principale">
+      <a href="#azienda">Chi siamo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#settori">Settori di intervento</a>
+      <a href="#lavori">Lavori realizzati</a>
+      <a href="#metodo">Come lavoriamo</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <div class="mobile-menu-bottom">
+    <div class="language-switch" role="group" aria-label="Lingua">
+      <span aria-current="true">IT</span>
+      <a href="en/" hreflang="en" lang="en" title="English">EN</a>
+    </div>
+      <a class="button button-primary" href="#contatti">Richiedi un preventivo</a>
+    </div>
+  </dialog>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title" data-hero>
       <picture class="hero-media">
@@ -86,7 +212,6 @@
           sizes="100vw" data-hero-image width="2400" height="1600" alt="Strada asfaltata deserta con la linea di mezzeria bianca che corre dritta fino all&#x27;orizzonte sotto un cielo azzurro" fetchpriority="high">
       </picture>
       <div class="container hero-content">
-        <p class="eyebrow">IRS Srl | Costruzioni stradali</p>
         <h1 class="hero-title" id="hero-title">Costruiamo e manteniamo strade, piazzali e infrastrutture</h1>
         <p class="hero-text">Dal sottofondo all&#x27;ultimo strato di asfalto, con squadre, mezzi e controlli dedicati a ogni fase del cantiere.</p>
         <div class="hero-actions">

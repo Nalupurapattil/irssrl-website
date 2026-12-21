@@ -60,7 +60,7 @@
   --container-width: 1240px;
   --container-padding: clamp(20px, 4vw, 40px);
   --text-width: 62ch;
-  --header-height: 72px;
+  --header-height: 64px;
 
   /* Shapes: small radii keep the look precise and industrial. */
   --radius-sm: 2px;

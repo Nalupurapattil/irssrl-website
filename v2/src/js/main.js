@@ -80,37 +80,79 @@ function initHeroDrift() {
 }
 
 /**
- * Opens and closes the navigation panel on small screens.
- * Closes on a link choice, the Escape key or a click outside the header.
+ * Opens or closes one header drop-down, keeping screen readers informed.
+ * @param {Element} group - The list item holding the button and its panel.
+ * @param {boolean} isOpen
  */
-function initMenu() {
-  const button = document.querySelector("[data-menu-button]");
-  const nav = document.querySelector("[data-nav]");
-  const label = document.querySelector("[data-menu-label]");
-  if (!button || !nav) return;
+function setGroupOpen(group, isOpen) {
+  group.classList.toggle("is-open", isOpen);
+  group.querySelector("button").setAttribute("aria-expanded", String(isOpen));
+}
 
-  // Tells the style sheet the panel can be hidden, because it can be reopened.
-  document.documentElement.classList.add("has-menu");
+/**
+ * Header drop-downs, as in version 1: a mouse opens them by pointing,
+ * touch and keyboard by a click. Escape, a click elsewhere or moving focus
+ * away closes them.
+ */
+function initDropDowns() {
+  const groups = [...document.querySelectorAll("[data-nav-group]")];
+  if (!groups.length) return;
+  // Tells the style sheet the script handles opening (see header.css).
+  document.documentElement.classList.add("has-navigation");
 
-  const setOpen = (open) => {
-    nav.classList.toggle("is-open", open);
-    button.setAttribute("aria-expanded", String(open));
-    if (label) label.textContent = open ? button.dataset.labelClose : button.dataset.labelOpen;
-  };
+  const openOnly = (openGroup) => groups.forEach((group) => setGroupOpen(group, group === openGroup));
+  const closeAll = () => openOnly(null);
 
-  button.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
+  groups.forEach((group) => {
+    const button = group.querySelector("button");
+
+    group.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") openOnly(group);
+    });
+    group.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") setGroupOpen(group, false);
+    });
+
+    button.addEventListener("click", (event) => {
+      // A mouse has already opened the panel by pointing at it, so closing it
+      // on click would feel broken. Touch and keyboard need the click to do both.
+      const isMouse = event.pointerType === "mouse";
+      const isOpen = group.classList.contains("is-open");
+      openOnly(isMouse || !isOpen ? group : null);
+    });
+
+    group.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) setGroupOpen(group, false);
+    });
+
+    group.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeAll));
   });
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
-      setOpen(false);
-      button.focus();
-    }
+    if (event.key !== "Escape") return;
+    const openGroup = groups.find((group) => group.classList.contains("is-open"));
+    // Focus would be lost inside the hidden panel, so return it to the button.
+    if (openGroup && openGroup.contains(document.activeElement)) openGroup.querySelector("button").focus();
+    closeAll();
   });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-header]")) setOpen(false);
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!(event.target instanceof Element && event.target.closest("[data-nav-group]"))) closeAll();
   });
+}
+
+/**
+ * Full-screen menu on small screens. A native <dialog> handles the Escape
+ * key and keeps keyboard focus inside while it is open.
+ */
+function initMobileMenu() {
+  const menu = document.querySelector("[data-mobile-menu]");
+  const openButton = document.querySelector("[data-menu-open]");
+  if (!menu || !openButton || typeof menu.showModal !== "function") return;
+
+  openButton.addEventListener("click", () => menu.showModal());
+  menu.querySelector("[data-menu-close]").addEventListener("click", () => menu.close());
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.close()));
 }
 
 /**
@@ -328,7 +370,8 @@ function initQuoteForm() {
 
 initHeaderLine();
 initHeroDrift();
-initMenu();
+initDropDowns();
+initMobileMenu();
 initReveal();
 initServiceLinks();
 initMap();

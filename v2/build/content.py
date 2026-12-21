@@ -78,10 +78,16 @@ TEXT = {
             ("projects", "Lavori realizzati"),
             ("contact", "Contatti"),
         ],
+        # Entries of the "Azienda" drop-down in the header: section, title,
+        # one-line description, thumbnail (assets/img/thumb-….webp).
+        "nav_company": [
+            ("company", "Chi siamo", "Chi è IRS e come lavora", "company-roller"),
+            ("process", "Come lavoriamo", "Dal sopralluogo alla consegna", "sector-roads"),
+            ("projects", "Lavori realizzati", "I cantieri completati", "service-asphalt-paving"),
+        ],
         "cta_quote": "Richiedi un preventivo",
         "cta_quote_short": "Preventivo",
         "hero": {
-            "label": "IRS Srl | Costruzioni stradali",
             "title": "Costruiamo e manteniamo strade, piazzali e infrastrutture",
             "text": (
                 "Dal sottofondo all'ultimo strato di asfalto, con squadre, mezzi "
@@ -346,10 +352,14 @@ TEXT = {
             ("projects", "Projects"),
             ("contact", "Contact"),
         ],
+        "nav_company": [
+            ("company", "About us", "Who IRS is and how it works", "company-roller"),
+            ("process", "How we work", "From site visit to handover", "sector-roads"),
+            ("projects", "Our work", "Completed projects", "service-asphalt-paving"),
+        ],
         "cta_quote": "Request a quote",
         "cta_quote_short": "Quote",
         "hero": {
-            "label": "IRS Srl | Road construction",
             "title": "We build and maintain roads, yards and infrastructure",
             "text": (
                 "From the subgrade to the final layer of asphalt, with crews, machines "
