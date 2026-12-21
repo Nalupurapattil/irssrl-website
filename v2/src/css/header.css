@@ -13,7 +13,40 @@
   height: var(--header-height);
   background: var(--color-white);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+  transition: background-color 300ms, border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+/* Over the home page photo the header turns see-through, as in version 1:
+   a white haze keeps the logo and links readable and fades into the sky
+   without an edge. main.js adds has-hero-header (so without the script the
+   header stays solid) and is-past-hero once the photo has scrolled away.
+   An open phone menu always gets the solid header. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--header-height) * 1.9);
+  background: linear-gradient(
+    rgb(255 255 255 / 95%),
+    rgb(255 255 255 / 86%) 36%,
+    rgb(255 255 255 / 50%) 58%,
+    rgb(255 255 255 / 16%) 80%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-image) var(--ease-out);
+}
+
+.has-hero-header .site-header:not(.is-past-hero):not(:has(.is-open)) {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.has-hero-header .site-header:not(.is-past-hero):not(:has(.is-open))::before {
+  opacity: 1;
 }
 
 /* Set by the script once the page scrolls, to separate header and content. */

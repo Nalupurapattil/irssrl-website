@@ -24,7 +24,9 @@
   /* ------------------------------------------------ Hero, on page load */
 
   /* Pure CSS, so the first screen animates even before the script runs. */
-  .hero-media img {
+  /* The settle plays on the frame, so it does not fight the scroll drift
+     that main.js applies to the photo itself. */
+  .hero-media {
     animation: settle-image 2400ms var(--ease-out) both;
   }
 

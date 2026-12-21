@@ -88,7 +88,7 @@ TEXT = {
                 "e controlli dedicati a ogni fase del cantiere."
             ),
             "secondary": "Scopri i nostri servizi",
-            "image_alt": "Rullo compattatore al lavoro su un manto di asfalto appena steso",
+            "image_alt": "Strada asfaltata deserta con la linea di mezzeria bianca che corre dritta fino all'orizzonte sotto un cielo azzurro",
         },
         "company": {
             "label": "Azienda",
@@ -356,7 +356,7 @@ TEXT = {
                 "and checks for every stage of the work."
             ),
             "secondary": "See our services",
-            "image_alt": "Road roller at work on freshly laid asphalt",
+            "image_alt": "An empty asphalt road with a white centre line running straight to the horizon under a blue sky",
         },
         "company": {
             "label": "Company",

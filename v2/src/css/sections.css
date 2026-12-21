@@ -21,16 +21,22 @@ main {
   padding-top: var(--header-height);
 }
 
+/* On the home page the photo runs up behind the see-through header. */
+.page-home main {
+  padding-top: 0;
+}
+
 /* ---------------------------------------------------------------- Hero */
 
 .hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: min(calc(100vh - var(--header-height)), 900px);
+  min-height: min(100vh, 1000px);
   /* Small-viewport height ignores phone toolbars; older browsers keep vh. */
-  min-height: min(calc(100svh - var(--header-height)), 900px);
-  padding-block: var(--space-8) clamp(48px, 7vw, 96px);
+  min-height: min(100svh, 1000px);
+  padding-block: calc(var(--header-height) + var(--space-8)) clamp(48px, 7vw, 96px);
+  overflow: hidden; /* The drifting photo must not spill into the next section. */
   color: var(--color-white);
   background: var(--color-charcoal);
   isolation: isolate;
@@ -46,6 +52,12 @@ main {
   z-index: -2;
 }
 
+.hero-media img {
+  /* Keeps the road's centre line in view on every crop, as in version 1. */
+  object-position: 49% 70%;
+  transform-origin: 50% 100%;
+}
+
 /* Darkens the photo behind the text, so it stays readable on any crop. */
 .hero::after {
   content: "";
@@ -53,8 +65,10 @@ main {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, rgb(22 24 27 / 88%) 0%, rgb(22 24 27 / 45%) 45%, rgb(22 24 27 / 10%) 75%),
-    linear-gradient(to right, rgb(22 24 27 / 70%), rgb(22 24 27 / 20%) 60%, transparent 80%);
+    /* Dark only on the asphalt, under the text; the sky stays clear so the
+       white header haze melts into it. */
+    linear-gradient(to top, rgb(18 19 21 / 90%) 0%, rgb(18 19 21 / 55%) 38%, transparent 66%),
+    linear-gradient(to right, rgb(18 19 21 / 45%), transparent 60%);
 }
 
 .hero .eyebrow {

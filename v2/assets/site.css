@@ -413,7 +413,40 @@ a {
   height: var(--header-height);
   background: var(--color-white);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+  transition: background-color 300ms, border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+/* Over the home page photo the header turns see-through, as in version 1:
+   a white haze keeps the logo and links readable and fades into the sky
+   without an edge. main.js adds has-hero-header (so without the script the
+   header stays solid) and is-past-hero once the photo has scrolled away.
+   An open phone menu always gets the solid header. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--header-height) * 1.9);
+  background: linear-gradient(
+    rgb(255 255 255 / 95%),
+    rgb(255 255 255 / 86%) 36%,
+    rgb(255 255 255 / 50%) 58%,
+    rgb(255 255 255 / 16%) 80%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-image) var(--ease-out);
+}
+
+.has-hero-header .site-header:not(.is-past-hero):not(:has(.is-open)) {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.has-hero-header .site-header:not(.is-past-hero):not(:has(.is-open))::before {
+  opacity: 1;
 }
 
 /* Set by the script once the page scrolls, to separate header and content. */
@@ -691,16 +724,22 @@ main {
   padding-top: var(--header-height);
 }
 
+/* On the home page the photo runs up behind the see-through header. */
+.page-home main {
+  padding-top: 0;
+}
+
 /* ---------------------------------------------------------------- Hero */
 
 .hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: min(calc(100vh - var(--header-height)), 900px);
+  min-height: min(100vh, 1000px);
   /* Small-viewport height ignores phone toolbars; older browsers keep vh. */
-  min-height: min(calc(100svh - var(--header-height)), 900px);
-  padding-block: var(--space-8) clamp(48px, 7vw, 96px);
+  min-height: min(100svh, 1000px);
+  padding-block: calc(var(--header-height) + var(--space-8)) clamp(48px, 7vw, 96px);
+  overflow: hidden; /* The drifting photo must not spill into the next section. */
   color: var(--color-white);
   background: var(--color-charcoal);
   isolation: isolate;
@@ -716,6 +755,12 @@ main {
   z-index: -2;
 }
 
+.hero-media img {
+  /* Keeps the road's centre line in view on every crop, as in version 1. */
+  object-position: 49% 70%;
+  transform-origin: 50% 100%;
+}
+
 /* Darkens the photo behind the text, so it stays readable on any crop. */
 .hero::after {
   content: "";
@@ -723,8 +768,10 @@ main {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, rgb(22 24 27 / 88%) 0%, rgb(22 24 27 / 45%) 45%, rgb(22 24 27 / 10%) 75%),
-    linear-gradient(to right, rgb(22 24 27 / 70%), rgb(22 24 27 / 20%) 60%, transparent 80%);
+    /* Dark only on the asphalt, under the text; the sky stays clear so the
+       white header haze melts into it. */
+    linear-gradient(to top, rgb(18 19 21 / 90%) 0%, rgb(18 19 21 / 55%) 38%, transparent 66%),
+    linear-gradient(to right, rgb(18 19 21 / 45%), transparent 60%);
 }
 
 .hero .eyebrow {
@@ -1449,7 +1496,9 @@ main {
   /* ------------------------------------------------ Hero, on page load */
 
   /* Pure CSS, so the first screen animates even before the script runs. */
-  .hero-media img {
+  /* The settle plays on the frame, so it does not fight the scroll drift
+     that main.js applies to the photo itself. */
+  .hero-media {
     animation: settle-image 2400ms var(--ease-out) both;
   }
 

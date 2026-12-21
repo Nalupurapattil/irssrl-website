@@ -9,6 +9,12 @@
 /** How far the page scrolls before the header gets its bottom line, in pixels. */
 const HEADER_LINE_OFFSET = 8;
 
+/** How far the hero photo lags behind the scroll (0 = not at all), as in version 1. */
+const HERO_DRIFT = 0.18;
+
+/** Extra zoom the hero photo gains over one screen of scrolling. */
+const HERO_ZOOM = 0.07;
+
 /** Part of a section that must be on screen before it fades in. */
 const REVEAL_THRESHOLD = 0.12;
 
@@ -30,9 +36,47 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 function initHeaderLine() {
   const header = document.querySelector("[data-header]");
   if (!header) return;
-  const update = () => header.classList.toggle("is-scrolled", window.scrollY > HEADER_LINE_OFFSET);
+  const hero = document.querySelector("[data-hero]");
+  if (hero) document.documentElement.classList.add("has-hero-header");
+
+  const update = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > HEADER_LINE_OFFSET);
+    // The see-through header only suits the photo; turn it solid after it.
+    if (hero) {
+      const isPastHero = window.scrollY > hero.offsetHeight - header.offsetHeight;
+      header.classList.toggle("is-past-hero", isPastHero);
+    }
+  };
   update();
   window.addEventListener("scroll", update, { passive: true });
+}
+
+/**
+ * Makes the hero photo drift slowly and zoom in a little as the page
+ * scrolls, as in version 1. Runs at most once per frame, and only while the
+ * photo is on screen. Off when the visitor prefers reduced motion.
+ */
+function initHeroDrift() {
+  const hero = document.querySelector("[data-hero]");
+  const image = document.querySelector("[data-hero-image]");
+  if (!hero || !image || prefersReducedMotion) return;
+
+  let framePending = false;
+  const update = () => {
+    framePending = false;
+    const scrolled = window.scrollY;
+    if (scrolled > hero.offsetHeight) return;
+    const drift = scrolled * HERO_DRIFT;
+    const scale = 1 + (scrolled / window.innerHeight) * HERO_ZOOM;
+    image.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+  };
+  const requestUpdate = () => {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
 }
 
 /**
@@ -283,6 +327,7 @@ function initQuoteForm() {
 }
 
 initHeaderLine();
+initHeroDrift();
 initMenu();
 initReveal();
 initServiceLinks();

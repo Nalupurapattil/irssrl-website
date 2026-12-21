@@ -21,6 +21,8 @@ SIZES_CARD = "(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw"
 SIZES_SECTOR = "(min-width: 1100px) 50vw, 92vw"
 SIZES_HALF = "(min-width: 900px) 45vw, 92vw"
 SECTOR_WIDTHS = (800, 1400)
+HERO_WIDTHS = (1200, 1800, 2400)
+HERO_TALL_WIDTHS = (700, 1100)
 COMPANY_WIDTHS = (800, 1200)
 
 
@@ -286,14 +288,16 @@ def section_heading(label, title, intro=None, heading_id=None):
 def hero(t, root):
     """First screen: what IRS does, with one main and one secondary action."""
     h = t["hero"]
-    wide_width, wide_height = image_size(IMAGE_FOLDER / "hero-roller-2600.webp")
-    tall_width, tall_height = image_size(IMAGE_FOLDER / "hero-roller-mobile.webp")
-    return f"""    <section class="hero" aria-labelledby="hero-title">
+    # The open road from version 1: a wide crop for screens, a tall one for phones.
+    wide_width, wide_height = image_size(IMAGE_FOLDER / f"road-ahead-{HERO_WIDTHS[-1]}.webp")
+    tall_width, tall_height = image_size(IMAGE_FOLDER / f"road-ahead-tall-{HERO_TALL_WIDTHS[-1]}.webp")
+    wide_srcset = ", ".join(f"{root}assets/img/road-ahead-{w}.webp {w}w" for w in HERO_WIDTHS)
+    tall_srcset = ", ".join(f"{root}assets/img/road-ahead-tall-{w}.webp {w}w" for w in HERO_TALL_WIDTHS)
+    return f"""    <section class="hero" aria-labelledby="hero-title" data-hero>
       <picture class="hero-media">
-        <source media="(max-width: 700px)" srcset="{root}assets/img/hero-roller-mobile.webp" width="{tall_width}" height="{tall_height}">
-        <img src="{root}assets/img/hero-roller-1600.webp"
-          srcset="{root}assets/img/hero-roller-1600.webp 1600w, {root}assets/img/hero-roller-2600.webp 2600w, {root}assets/img/hero-roller-3840.webp 3840w"
-          sizes="100vw" width="{wide_width}" height="{wide_height}" alt="{esc(h['image_alt'])}" fetchpriority="high">
+        <source media="(max-width: 700px)" srcset="{tall_srcset}" sizes="100vw" width="{tall_width}" height="{tall_height}">
+        <img src="{root}assets/img/road-ahead-{HERO_WIDTHS[1]}.webp" srcset="{wide_srcset}"
+          sizes="100vw" data-hero-image width="{wide_width}" height="{wide_height}" alt="{esc(h['image_alt'])}" fetchpriority="high">
       </picture>
       <div class="container hero-content">
         <p class="eyebrow">{esc(h['label'])}</p>
