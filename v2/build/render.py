@@ -301,7 +301,10 @@ def footer(t, root, page_type):
     return f"""  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-about">
-        <img class="footer-logo" src="{root}assets/img/logo-name.png" width="339" height="84" alt="{esc(config.COMPANY_NAME)}" loading="lazy">
+        <div class="footer-logo">
+          <img src="{root}assets/img/logo-name.png" width="339" height="84" alt="{esc(config.COMPANY_NAME)}" loading="lazy">
+          <img src="{root}assets/img/logo-mark.png" width="249" height="176" alt="" loading="lazy">
+        </div>
         <p>{esc(f['description'])}</p>
       </div>
       <div>

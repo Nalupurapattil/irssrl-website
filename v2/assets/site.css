@@ -1491,10 +1491,26 @@ main {
   gap: var(--space-6);
 }
 
+/* Company name with the logo symbol centred below it. */
 .footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   width: 150px;
+  margin-bottom: var(--space-5);
+}
+
+.footer-logo img {
   height: auto;
-  margin-bottom: var(--space-4);
+}
+
+.footer-logo img:first-child {
+  width: 100%;
+}
+
+.footer-logo img:last-child {
+  width: 72px;
 }
 
 .footer-about p {
